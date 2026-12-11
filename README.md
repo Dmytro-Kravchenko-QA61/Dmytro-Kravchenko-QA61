@@ -1,4 +1,4 @@
-# Hi there, I'm Dmitry Kravchenko! 👋
+# Hi there, I'm Dmytro Kravchenko! 👋
 **Junior QA Engineer | Passionate about Software Quality 💻**
 
 Welcome to my QA Portfolio! I am a detail-oriented Junior Quality Assurance Engineer with a solid foundation in manual testing of web and mobile applications. Backed by a strong technical background in systems administration and networking, I bring a meticulous approach to defect troubleshooting, environment configuration, and cross-platform software quality assurance.
