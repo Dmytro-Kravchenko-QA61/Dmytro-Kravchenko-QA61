@@ -6,7 +6,7 @@
 * **📋 Master Test Plan Ref:** `TP-QALEARN-2026-V1.0`
 * **⏱️ Execution Period:** September 2026
 * **📅 Report Date:** September 22, 2026
-* **👤 Prepared By:** Dmitry Kravchenko (Junior QA Engineer)
+* **👤 Prepared By:** Dmytro Kravchenko (Junior QA Engineer)
 * **🔄 Execution Status:** ✅ COMPLETED (100% Scope Executed)
 * **🚫 Release Quality Gate:** ⛔ REJECTED (Quality Gate Failed — Release Blocked)
 
@@ -95,7 +95,7 @@ This testing cycle validated UI/UX architecture, client-server data exchange, re
 * 📌 **Priority:** Medium
 * 📋 **Steps to Reproduce:**
 1. Navigate to the Team / Instructors section on `aboutus.html`.
-2. Hover cursor over the portrait card of Dmitry Kravchenko.
+2. Hover cursor over the portrait card of Dmytro Kravchenko.
 * 🎯 **Expected Result:** Card darkens with an animated opacity overlay (`opacity: 0.85`), revealing clickable LinkedIn and GitHub social link shortcuts.
 * 💥 **Actual Result:** CSS `:hover` pseudo-class fails to trigger; social icons remain completely hidden and inaccessible to click events.
 * 🛠️ **Engineering Action:** Add missing CSS transition rule and verify `z-index` stacking context on mentor card elements.
