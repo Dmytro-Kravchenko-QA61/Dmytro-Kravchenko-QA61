@@ -60,7 +60,7 @@ This testing cycle was focused on 85 manual test scenarios (IDs T274 – T358) c
 #### 📂 Project 1 Deliverables & Artifacts (Documentation & Test Suite Files)
 
 *   **Deliverables:**
-    * 💻 **Application Source Files:** [Dmitry-Kravchenko-QA61 / Tested Pages & Modules](Tested_Pages_&_Modules)
+    * 💻 **Application Source Files:** [Dmytro-Kravchenko-QA61 / Tested Pages & Modules](Tested_Pages_&_Modules)
     * 📋 **Test Strategy & Planning:** [Read Full Test Plan](Web_Application_Test_Plan) 📑 *Testing strategy, scope, and risks for the full-stack web application core functionality (7 modules).*
     * ✅ **High-Level Verification Checklist:** [Download 25-Point Checklist (Excel)](QA_Learning_Platform_Checklist) 📑 *High-level functional checklist covering 25 core test scenarios (7 modules).*
     * 📑 **Manual Test Scenarios:** [Download & View 85 Raw Test Cases (Excel)](Web_Application_Test_Cases) 📑 *Step-by-step manual test scenarios.*
@@ -84,6 +84,6 @@ Target: Verify build stability, UI controls, interruptions, and performance limi
 
 ## 📬 How to reach me
 
-*   **Telegram:** [@dmitrykravchenko27](https://t.me/dmitrykravchenko27)
+*   **Telegram:** [@dmytrokravchenko27](https://t.me/dmytrokravchenko27)
 *   **Email:** [windowlightbox@gmail.com](mailto:windowlightbox@gmail.com)
 *   **Location:** Kharkiv, Ukraine (Open to remote work)
