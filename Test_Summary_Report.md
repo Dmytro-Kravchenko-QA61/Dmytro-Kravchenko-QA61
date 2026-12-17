@@ -41,7 +41,7 @@ This testing cycle validated UI/UX architecture, client-server data exchange, re
 | **Blocker / Critical Defects Open** | Exactly 0 | **1 Open (`BUG-02`)** | +1 | ❌ Blocker |
 | **High Severity Defects Open** | <= 1 (Triaged) | **1 Open (`BUG-01`)** | 0 | ⚠️ Triaged |
 | **Medium Severity Defects Open** | <= 2 | **1 Open (`BUG-03`)** | 0 | ✅ Acceptable |
-| **Smoke Checklist Execution** | 100.0% Passed | **88.0% (22/25 Passed)** | -12.0% | ❌ Failed |
+| **Smoke Checklist Execution** | 100.0% (P0 critical paths) | **88.0% (22/25 Passed)** | -12.0% | ❌ Failed |
 
 ---
 
@@ -74,6 +74,7 @@ This testing cycle validated UI/UX architecture, client-server data exchange, re
 * 🎯 **Expected Result:** Cards render with consistent internal padding and margins without overlapping borders.
 * 💥 **Actual Result:** Text nodes inside `.value-desc` overflow container boundaries, overlapping adjacent card borders and violating WCAG spacing criteria.
 * 🛠️ **Engineering Action:** Frontend team assigned to adjust CSS Flexbox wrapping (`flex-wrap: wrap`) and card margins.
+* 🤝 PM Triage & Workaround: Officially triaged and approved by PM for conditional tracking (<= 1 High Severity open with documented workaround). Users can still read corporate values content and navigate via the primary header menu while the CSS layout fix is in progress.
 
 ### 🏷️ Defect ID: BUG-02 (T297 / CHK-10)
 * 📝 **Summary:** Dynamic Course Search Query Parsing Failure (HTTP 400 Bad Request)
@@ -109,7 +110,7 @@ This testing cycle validated UI/UX architecture, client-server data exchange, re
 * 📉 **Overall Test Suite Pass Rate:** Target >= 98.00% | Actual: **96.47% (96.5%)** — ❌ **FAILED**
 * 🛑 **Blocker / Critical Defects:** Target = Exactly 0 Open | Actual: **1 Open (`BUG-02`)** — ❌ **FAILED**
 * ⚠️ **High Severity Defects:** Target <= 1 Open (Triaged) | Actual: **1 Open (`BUG-01`)** — ⚠️ **TRIAGED**
-* 📋 **Smoke Checklist Execution:** Target = 100.0% Passed | Actual: **88.0% Passed (22/25)** — ❌ **FAILED**
+* 📋 **Smoke Checklist Execution:** Target = 100.0% (P0 critical paths) | Actual: **88.0% Passed (22/25)** — ❌ **FAILED**
 
 📢 **Conclusion:**
 Target Build RC-1.0.4 cannot be deployed to Production. Broken search API parsing (`BUG-02`) blocks the core conversion funnel. High-severity layout defect `BUG-01` and interactive CSS bug `BUG-03` require hotfixes prior to subsequent Quality Gate re-evaluation.
