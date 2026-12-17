@@ -4,7 +4,7 @@
 
 **Author:** Dmytro Kravchenko (Junior QA Engineer)
 
-**Report Date:** December 17, 2026
+**Report Date:** September 22, 2026
 
 **Testing Scope:** 7 Functional Modules & Sub-Modules (85 Manual Test Cases: `T274` – `T358`)
 
