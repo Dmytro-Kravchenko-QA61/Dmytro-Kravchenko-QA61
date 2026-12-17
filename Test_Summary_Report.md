@@ -8,7 +8,7 @@
 
 **Testing Scope:** 7 Functional Modules & Sub-Modules (85 Manual Test Cases: `T274` – `T358`)
 
-**Source Repository:** [Dmytro-Kravchenko-QA61 (Tested Pages & Modules)](https://github.com/Dmytro-Kravchenko-QA61/Dmytro-Kravchenko-QA61)
+**Source Repository:** [Dmytro-Kravchenko-QA61 (Tested Pages & Modules)](https://github.com/Dmytro-Kravchenko-QA61/Dmytro-Kravchenko-QA61/blob/main/Tested_Pages_&_Modules)
 
 > 🌐 **Localization Note:** The target web application's user interface and content are localized in Ukrainian. In accordance with international QA standards, this report, test metrics, and defect logs are maintained strictly in English.
 
