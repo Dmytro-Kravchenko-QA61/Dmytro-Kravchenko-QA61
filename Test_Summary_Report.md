@@ -41,7 +41,7 @@ This testing cycle validated UI/UX architecture, client-server data exchange, re
 | **Blocker / Critical Defects Open** | Exactly 0 | **1 Open (`BUG-02`)** | +1 | ❌ Blocker |
 | **High Severity Defects Open** | <= 1 (Triaged) | **1 Open (`BUG-01`)** | 0 | ⚠️ Triaged |
 | **Medium Severity Defects Open** | <= 2 | **1 Open (`BUG-03`)** | 0 | ✅ Acceptable |
-| **Smoke Checklist Execution** | 100.0% (P0 critical paths) | **88.0% (22/25 Passed)** | -12.0% | ❌ Failed |
+| **Smoke Checklist Execution** | 100.0% (P0 critical paths) | **88.0% (22/25 Passed; cycle continued with known P0 issue BUG-02)** | -12.0% | ❌ Failed |
 
 ---
 
@@ -86,7 +86,7 @@ This testing cycle validated UI/UX architecture, client-server data exchange, re
 2. Focus on the dynamic search bar input field.
 3. Enter search string `'API'`.
 * 🎯 **Expected Result:** API returns HTTP 200 OK with filtered results, dynamically displaying the 'API Testing' course card.
-* 💥 **Actual Result:** Client-side regex parser triggers an unhandled exception resulting in HTTP 400 Bad Request response from `/api/v1/courses/search`. Catalog view freezes in loading state without displaying an error message.
+* 💥 **Actual Result:** Frontend sends malformed/unescaped query parameter ('API') to `/api/v1/courses/search`. Causing the backend to return HTTP 400 Bad Request. Catalog view freezes in loading state without displaying an error message.
 * 🛠️ **Engineering Action:** Backend engineering hotfix required to sanitize query inputs and normalize uppercase string parsing.
 
 ### 🏷️ Defect ID: BUG-03 (T337 / CHK-21)
@@ -96,7 +96,7 @@ This testing cycle validated UI/UX architecture, client-server data exchange, re
 * 📌 **Priority:** Medium
 * 📋 **Steps to Reproduce:**
 1. Navigate to the Team / Instructors section on `aboutus.html`.
-2. Hover cursor over the portrait card of Dmytro Kravchenko.
+2. Hover cursor over any team member portrait card.
 * 🎯 **Expected Result:** Card darkens with an animated opacity overlay (`opacity: 0.85`), revealing clickable LinkedIn and GitHub social link shortcuts.
 * 💥 **Actual Result:** CSS `:hover` pseudo-class fails to trigger; social icons remain completely hidden and inaccessible to click events.
 * 🛠️ **Engineering Action:** Add missing CSS transition rule and verify `z-index` stacking context on mentor card elements.
@@ -110,7 +110,7 @@ This testing cycle validated UI/UX architecture, client-server data exchange, re
 * 📉 **Overall Test Suite Pass Rate:** Target >= 98.00% | Actual: **96.47% (96.5%)** — ❌ **FAILED**
 * 🛑 **Blocker / Critical Defects:** Target = Exactly 0 Open | Actual: **1 Open (`BUG-02`)** — ❌ **FAILED**
 * ⚠️ **High Severity Defects:** Target <= 1 Open (Triaged) | Actual: **1 Open (`BUG-01`)** — ⚠️ **TRIAGED**
-* 📋 **Smoke Checklist Execution:** Target = 100.0% (P0 critical paths) | Actual: **88.0% Passed (22/25)** — ❌ **FAILED**
+* 📋 **Smoke Checklist Execution:** Target = 100.0% (P0 critical paths) | Actual: **88.0% Passed (22/25; BUG-02 logged as known P0 issue)** — ❌ **FAILED**
 
 📢 **Conclusion:**
 Target Build RC-1.0.4 cannot be deployed to Production. Broken search API parsing (`BUG-02`) blocks the core conversion funnel. High-severity layout defect `BUG-01` and interactive CSS bug `BUG-03` require hotfixes prior to subsequent Quality Gate re-evaluation.
