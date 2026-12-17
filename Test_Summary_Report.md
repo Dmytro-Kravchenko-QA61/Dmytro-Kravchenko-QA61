@@ -86,7 +86,7 @@ This testing cycle validated UI/UX architecture, client-server data exchange, re
 2. Focus on the dynamic search bar input field.
 3. Enter search string `'API'`.
 * 🎯 **Expected Result:** API returns HTTP 200 OK with filtered results, dynamically displaying the 'API Testing' course card.
-* 💥 **Actual Result:** Frontend sends malformed/unescaped query parameter ('API') to `/api/v1/courses/search`. Causing the backend to return HTTP 400 Bad Request. Catalog view freezes in loading state without displaying an error message.
+* 💥 **Actual Result:** Frontend sends malformed/unescaped query parameter ('API') to `/api/v1/courses/search`, causing the backend to return HTTP 400 Bad Request. Catalog view freezes in loading state without displaying an error message.
 * 🛠️ **Engineering Action:** Backend engineering hotfix required to sanitize query inputs and normalize uppercase string parsing.
 
 ### 🏷️ Defect ID: BUG-03 (T337 / CHK-21)
