@@ -165,4 +165,3 @@ It is recommended to **block release** until:
 ---
 
 ### 🏁 END OF TEST SUMMARY REPORT 🏁
-](https://github.com/Dmytro-Kravchenko-QA61/Dmytro-Kravchenko-QA61/blob/main/Tested_Pages_&_Modules)
