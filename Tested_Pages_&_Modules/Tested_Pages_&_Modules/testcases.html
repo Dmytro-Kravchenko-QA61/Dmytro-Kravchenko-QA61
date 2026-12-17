@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест-кейси | QA Platform</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0F1729;
+            color: #E8F1F5;
+            line-height: 1.6;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1F3A70 0%, #2A5AA0 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.1);
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #fff;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        nav {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #E8F1F5;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #FF006E;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #00D4FF;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .theme-switch-wrapper {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon {
+            width: 22px;
+            height: 22px;
+            transition: 0.3s ease;
+        }
+
+        .icon.moon {
+            fill: #8b5cf6;
+            stroke: #8b5cf6;
+            stroke-width: 1.5;
+        }
+
+        .icon.sun {
+            fill: #00d4ff;
+            stroke: #00d4ff;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+        }
+
+        .icon:hover {
+            transform: scale(1.15);
+        }
+
+        .theme-switch {
+            position: relative;
+            display: inline-block;
+            width: 58px;
+            height: 32px;
+        }
+
+        .theme-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            inset: 0;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 34px;
+            transition: 0.4s;
+        }
+
+        .slider::before {
+            content: "";
+            position: absolute;
+            height: 24px;
+            width: 24px;
+            left: 4px;
+            top: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.4s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        .theme-switch input:checked + .slider {
+            background: linear-gradient(90deg, #8ec5ff 0%, #b8d8ff 100%);
+        }
+
+        .theme-switch input:checked + .slider::before {
+            transform: translateX(25px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero h2 {
+            font-size: 2.2rem;
+            color: #00D4FF;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #B0BEC5;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section-card {
+            background: linear-gradient(135deg, #1F3A70 0%, #2A1F5A 100%);
+            border: 2px solid #7209B7;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.4s ease, border 0.4s ease;
+        }
+
+        .section-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+        }
+
+        .section-card h3 {
+            margin-top: 0;
+            color: #00D4FF;
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-card p,
+        .section-card li {
+            color: #D6E2EA;
+            font-size: 1rem;
+        }
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .example-box {
+            border-radius: 14px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .example-box:hover {
+            transform: translateY(-3px);
+        }
+
+        .bad-example {
+            background: rgba(255, 0, 110, 0.12);
+            border: 1px solid #FF006E;
+        }
+
+        .good-example {
+            background: rgba(0, 212, 255, 0.12);
+            border: 1px solid #00D4FF;
+        }
+
+        .label {
+            display: inline-block;
+            margin-bottom: 1rem;
+            padding: 0.35rem 0.8rem;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .bad-example .label {
+            background: #FF006E;
+            color: #fff;
+        }
+
+        .good-example .label {
+            background: #00D4FF;
+            color: #0F1729;
+        }
+
+        .checklist {
+            padding-left: 1.2rem;
+        }
+
+        .checklist li {
+            margin-bottom: 0.7rem;
+        }
+
+        .compare-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-radius: 18px;
+            overflow: hidden;
+            margin-top: 1rem;
+            border: 1px solid #4B5D88;
+            background: rgba(255, 255, 255, 0.03);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+        }
+
+        .compare-header,
+        .compare-cell {
+            padding: 1rem 1.2rem;
+            transition: all 0.25s ease;
+        }
+
+        .compare-header {
+            font-weight: 700;
+            font-size: 1.05rem;
+            border-bottom: 1px solid #4B5D88;
+        }
+
+        .compare-cell {
+            border-bottom: 1px solid #4B5D88;
+        }
+
+        .compare-grid > *:nth-child(2n-1) {
+            border-right: 1px solid #4B5D88;
+        }
+
+        .compare-grid > *:nth-last-child(-n+2) {
+            border-bottom: none;
+        }
+
+        .checklist-col {
+            background: rgba(0, 212, 255, 0.04);
+        }
+
+        .testcase-col {
+            background: rgba(139, 92, 246, 0.05);
+        }
+
+        .compare-header.checklist-col {
+            color: #00D4FF;
+            background: rgba(0, 212, 255, 0.12);
+        }
+
+        .compare-header.testcase-col {
+            color: #c084fc;
+            background: rgba(139, 92, 246, 0.12);
+        }
+
+        .compare-grid:hover .checklist-col {
+            background: rgba(0, 212, 255, 0.07);
+        }
+
+        .compare-grid:hover .testcase-col {
+            background: rgba(139, 92, 246, 0.08);
+        }
+
+        .compare-cell:hover {
+            transform: scale(1.01);
+            position: relative;
+            z-index: 1;
+        }
+
+        .compare-grid .checklist-col:hover {
+            background: rgba(0, 212, 255, 0.14);
+            box-shadow: inset 0 0 0 1px rgba(0, 212, 255, 0.18);
+        }
+
+        .compare-grid .testcase-col:hover {
+            background: rgba(139, 92, 246, 0.14);
+            box-shadow: inset 0 0 0 1px rgba(139, 92, 246, 0.18);
+        }
+
+        .form-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .form-grid label {
+            font-weight: 600;
+            color: #E8F1F5;
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+
+        .form-grid input,
+        .form-grid textarea,
+        .form-grid select {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border-radius: 10px;
+            border: 1px solid #4B5D88;
+            background: #111B34;
+            color: #E8F1F5;
+            font-size: 1rem;
+            outline: none;
+            transition: border 0.3s ease, box-shadow 0.3s ease, background 0.4s ease;
+        }
+
+        .form-grid input:focus,
+        .form-grid textarea:focus,
+        .form-grid select:focus {
+            border-color: #00D4FF;
+            box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.15);
+        }
+
+        .form-grid textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        button {
+            background: linear-gradient(135deg, #FF006E 0%, #7209B7 100%);
+            color: #fff;
+            border: none;
+            padding: 0.9rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(255, 0, 110, 0.25);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(255, 0, 110, 0.35);
+        }
+
+        .secondary-btn {
+            background: linear-gradient(135deg, #00D4FF 0%, #2A5AA0 100%);
+            box-shadow: 0 8px 20px rgba(0, 212, 255, 0.2);
+        }
+
+        .result-box {
+            margin-top: 1.5rem;
+            padding: 1.2rem;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #4B5D88;
+            display: none;
+        }
+
+        .result-box h4 {
+            margin-top: 0;
+            color: #00D4FF;
+        }
+
+        .task-box {
+            padding: 1.5rem;
+            border-radius: 14px;
+            background: rgba(114, 9, 183, 0.12);
+            border: 1px solid #7209B7;
+        }
+
+        .answer-box {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 12px;
+            background: rgba(0, 212, 255, 0.08);
+            border: 1px solid #00D4FF;
+        }
+
+        footer {
+            margin-top: 4rem;
+            padding: 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, #1F3A70 0%, #2A5AA0 100%);
+            color: #B0BEC5;
+            box-shadow: 0 -4px 15px rgba(0, 212, 255, 0.1);
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        body.light-theme {
+            background: linear-gradient(180deg, #f4f8ff 0%, #eaf3ff 100%);
+            color: #1b2a41;
+        }
+
+        body.light-theme header {
+            background: linear-gradient(135deg, #dbe8ff 0%, #cfe0ff 100%);
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.08);
+        }
+
+        body.light-theme header h1 {
+            color: #1b2a41;
+        }
+
+        body.light-theme nav a {
+            color: #1b2a41;
+        }
+
+        body.light-theme nav a:hover {
+            color: #0077cc;
+        }
+
+        body.light-theme nav a::after {
+            background-color: #8b5cf6;
+        }
+
+        body.light-theme .icon.moon {
+            fill: #7c3aed;
+            stroke: #7c3aed;
+        }
+
+        body.light-theme .icon.sun {
+            fill: #0284c7;
+            stroke: #0284c7;
+        }
+
+        body.light-theme .slider {
+            background: rgba(27, 42, 65, 0.1);
+            border: 1px solid rgba(27, 42, 65, 0.16);
+        }
+
+        body.light-theme .hero h2,
+        body.light-theme .section-card h3,
+        body.light-theme .result-box h4 {
+        color: #0077cc;
+        }
+
+        body.light-theme .hero p,
+        body.light-theme .section-card p,
+        body.light-theme .section-card li {
+            color: #4a5d7a;
+        }
+
+        body.light-theme .section-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+            border: 2px solid #b9d6ff;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
+        }
+
+        body.light-theme .bad-example {
+            background: rgba(255, 0, 110, 0.06);
+        }
+
+        body.light-theme .good-example {
+            background: rgba(0, 119, 204, 0.06);
+        }
+
+        body.light-theme .compare-grid {
+            border: 1px solid #b9d6ff;
+            background: #ffffff;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.10);
+        }
+
+        body.light-theme .compare-header,
+        body.light-theme .compare-cell {
+            color: #4a5d7a;
+        }
+
+        body.light-theme .compare-header {
+            border-bottom: 1px solid #b9d6ff;
+        }
+
+        body.light-theme .compare-cell {
+            border-bottom: 1px solid #b9d6ff;
+        }
+
+        body.light-theme .compare-grid > *:nth-child(2n-1) {
+            border-right: 1px solid #b9d6ff;
+        }
+
+        body.light-theme .checklist-col {
+            background: rgba(0, 119, 204, 0.03);
+        }
+
+        body.light-theme .testcase-col {
+            background: rgba(139, 92, 246, 0.04);
+        }
+
+        body.light-theme .compare-header.checklist-col {
+            color: #0077cc;
+            background: rgba(0, 119, 204, 0.10);
+        }
+
+        body.light-theme .compare-header.testcase-col {
+            color: #7c3aed;
+            background: rgba(139, 92, 246, 0.10);
+        }
+
+        body.light-theme .compare-grid:hover .checklist-col {
+            background: rgba(0, 119, 204, 0.06);
+        }
+
+        body.light-theme .compare-grid:hover .testcase-col {
+            background: rgba(139, 92, 246, 0.06);
+        }
+
+        body.light-theme .compare-grid .checklist-col:hover {
+            background: rgba(0, 119, 204, 0.12);
+            box-shadow: inset 0 0 0 1px rgba(0, 119, 204, 0.15);
+        }
+
+        body.light-theme .compare-grid .testcase-col:hover {
+            background: rgba(139, 92, 246, 0.12);
+            box-shadow: inset 0 0 0 1px rgba(139, 92, 246, 0.15);
+        }
+
+        body.light-theme .form-grid label {
+            color: #1b2a41;
+        }
+
+        body.light-theme .form-grid input,
+        body.light-theme .form-grid textarea,
+        body.light-theme .form-grid select {
+            background: #ffffff;
+            color: #1b2a41;
+            border: 1px solid #b9d6ff;
+        }
+
+        body.light-theme .form-grid input:focus,
+        body.light-theme .form-grid textarea:focus,
+        body.light-theme .form-grid select:focus {
+            border-color: #0077cc;
+            box-shadow: 0 0 0 3px rgba(0, 119, 204, 0.12);
+        }
+
+        body.light-theme .result-box {
+            background: #f8fbff;
+            border: 1px solid #b9d6ff;
+        }
+
+        body.light-theme .task-box {
+            background: rgba(139, 92, 246, 0.07);
+            border: 1px solid #8b5cf6;
+        }
+
+        body.light-theme .answer-box {
+            background: rgba(0, 119, 204, 0.06);
+            border: 1px solid #0077cc;
+        }
+
+        body.light-theme footer {
+            background: linear-gradient(135deg, #dbe8ff 0%, #cfe0ff 100%);
+            color: #1b2a41;
+            box-shadow: 0 -4px 15px rgba(37, 99, 235, 0.08);
+        }
+
+        body.light-theme footer p {
+            color: #1b2a41;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 2rem 1rem;
+            }
+
+            header h1 {
+                font-size: 2rem;
+            }
+
+            nav {
+                gap: 1rem;
+            }
+
+            .container {
+                padding: 2rem 1rem;
+            }
+
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+
+            .section-card {
+                padding: 1.3rem;
+            }
+            .button-row {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            .compare-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .compare-grid > *:nth-child(2n-1) {
+                border-right: none;
+            }
+
+            .compare-header,
+            .compare-cell {
+                padding: 0.9rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>QA Learning Platform</h1>
+
+    <nav>
+        <a href="home.html">Головна</a>
+        <a href="courses.html">Курси</a>
+        <a href="theory.html">Теорія</a>
+        <a href="interesting.html">Цікаве</a>
+        <a href="aboutus.html">Про нас</a>
+    </nav>
+
+    <div class="theme-switch-wrapper">
+        <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"></path>
+        </svg>
+
+        <label class="theme-switch">
+            <input type="checkbox" id="themeToggle">
+            <span class="slider"></span>
+        </label>
+
+        <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="4"></line>
+            <line x1="12" y1="20" x2="12" y2="23"></line>
+            <line x1="4.2" y1="4.2" x2="6.4" y2="6.4"></line>
+            <line x1="17.6" y1="17.6" x2="19.8" y2="19.8"></line>
+            <line x1="1" y1="12" x2="4" y2="12"></line>
+            <line x1="20" y1="12" x2="23" y2="12"></line>
+            <line x1="4.2" y1="19.8" x2="6.4" y2="17.6"></line>
+            <line x1="17.6" y1="6.4" x2="19.8" y2="4.2"></line>
+        </svg>
+    </div>
+</header>
+
+<div class="container">
+    <section class="hero">
+        <h2>Тест-кейси та тестова документація</h2>
+        <p>
+            На цій сторінці ви можете дізнатися, як правильно створювати тест-кейси,
+            чим вони відрізняються від чек-листів, а також спробувати самостійно
+            скласти власний тест-кейс у міні-конструкторі.
+        </p>
+    </section>
+
+    <section class="section-card">
+        <h3>Що таке тест-кейс?</h3>
+        <p>
+            Тест-кейс - це документований сценарій перевірки певної функції системи.
+            Він допомагає QA-фахівцю зрозуміти, що саме потрібно перевірити, в яких умовах,
+            які дії виконати та який результат очікується.
+        </p>
+        <ul>
+            <li><strong>Title:</strong> коротка назва перевірки</li>
+            <li><strong>Preconditions:</strong> що має бути виконано перед тестом</li>
+            <li><strong>Steps:</strong> покрокові дії</li>
+            <li><strong>Expected Result:</strong> очікуваний результат</li>
+        </ul>
+    </section>
+
+    <section class="section-card">
+        <h3>Поганий та хороший приклад</h3>
+        <div class="two-columns">
+            <div class="example-box bad-example">
+                <span class="label">Поганий приклад</span>
+                <p><strong>Title:</strong> Login</p>
+                <p><strong>Steps:</strong> Натиснути логін</p>
+                <p><strong>Expected Result:</strong> Все працює</p>
+                <p>Проблема: нечітко, незрозуміло, немає конкретики.</p>
+            </div>
+
+            <div class="example-box good-example">
+                <span class="label">Хороший приклад</span>
+                <p><strong>Title:</strong> Перевірка входу з валідними даними</p>
+                <p><strong>Preconditions:</strong> Користувач зареєстрований</p>
+                <p><strong>Steps:</strong></p>
+                <ol>
+                    <li>Відкрити сторінку входу</li>
+                    <li>Ввести коректний email</li>
+                    <li>Ввести коректний пароль</li>
+                    <li>Натиснути кнопку "Увійти"</li>
+                </ol>
+                <p><strong>Expected Result:</strong> Користувач успішно входить до системи та бачить особистий кабінет.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-card">
+        <h3>Чек-листи</h3>
+        <p>
+            Чек-лист - це короткий список перевірок, який допомагає швидко пройтися по основних пунктах функціоналу
+            без детального покрокового опису.
+        </p>
+        <ul class="checklist">
+            <li>Перевірити, що поле Email приймає валідний формат</li>
+            <li>Перевірити, що пароль приховується символами</li>
+            <li>Перевірити, що кнопка "Увійти" активна тільки після введення даних</li>
+            <li>Перевірити повідомлення про помилку при неправильному паролі</li>
+            <li>Перевірити успішний вхід з валідними даними</li>
+        </ul>
+    </section>
+
+    <section class="section-card">
+        <h3>Чек-лист vs Тест-кейс</h3>
+
+        <div class="compare-grid">
+            <div class="compare-header checklist-col">Чек-лист</div>
+            <div class="compare-header testcase-col">Тест-кейс</div>
+
+            <div class="compare-cell checklist-col">Короткий список перевірок</div>
+            <div class="compare-cell testcase-col">Детальний сценарій тестування</div>
+
+            <div class="compare-cell checklist-col">Без детальних кроків</div>
+            <div class="compare-cell testcase-col">Містить чіткі кроки виконання</div>
+
+            <div class="compare-cell checklist-col">Швидко створюється</div>
+            <div class="compare-cell testcase-col">Потребує більше часу на підготовку</div>
+
+            <div class="compare-cell checklist-col">Зручно для швидкої перевірки</div>
+            <div class="compare-cell testcase-col">Зручно для повторюваного тестування</div>
+
+            <div class="compare-cell checklist-col">Менше формальності</div>
+            <div class="compare-cell testcase-col">Більш формальний документ</div>
+        </div>
+    </section>
+
+    <section class="section-card">
+        <h3>Створи власний тест-кейс</h3>
+
+        <div class="form-grid">
+            <div>
+                <label for="title">Title</label>
+                <input type="text" id="title" placeholder="Наприклад: Перевірка входу з валідними даними">
+            </div>
+
+            <div>
+                <label for="preconditions">Preconditions</label>
+                <input type="text" id="preconditions" placeholder="Наприклад: Користувач зареєстрований у системі">
+            </div>
+
+            <div>
+                <label for="steps">Steps</label>
+                <textarea id="steps" placeholder="1. Відкрити сторінку входу&#10;2. Ввести email&#10;3. Ввести пароль&#10;4. Натиснути кнопку"></textarea>
+            </div>
+
+            <div>
+                <label for="expected">Expected Result</label>
+                <textarea id="expected" placeholder="Наприклад: Користувач входить до системи"></textarea>
+            </div>
+
+            <div>
+                <label for="type">Тип тест-кейсу</label>
+                <select id="type">
+                    <option>Positive</option>
+                    <option>Negative</option>
+                    <option>UI</option>
+                    <option>Functional</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="button-row">
+            <button onclick="generateTestCase()">Сформувати тест-кейс</button>
+            <button class="secondary-btn" onclick="clearForm()">Очистити форму</button>
+        </div>
+
+        <div class="result-box" id="resultBox">
+            <h4>Ваш тест-кейс</h4>
+            <div id="resultContent"></div>
+        </div>
+    </section>
+
+    <section class="section-card">
+        <h3>Міні-завдання</h3>
+        <div class="task-box">
+            <p><strong>Завдання:</strong> Напишіть тест-кейс для форми реєстрації нового користувача.</p>
+            <p>Подумайте, які поля потрібно перевірити, які дії виконує користувач і який результат буде очікуваним.</p>
+            <button onclick="toggleAnswer()">Показати приклад відповіді</button>
+
+            <div class="answer-box" id="answerBox">
+                <p><strong>Title:</strong> Перевірка успішної реєстрації нового користувача</p>
+                <p><strong>Preconditions:</strong> Користувач не авторизований та перебуває на сторінці реєстрації</p>
+                <p><strong>Steps:</strong></p>
+                <ol>
+                    <li>Відкрити сторінку реєстрації</li>
+                    <li>Заповнити ім’я</li>
+                    <li>Ввести валідний email</li>
+                    <li>Ввести пароль</li>
+                    <li>Підтвердити пароль</li>
+                    <li>Натиснути кнопку "Зареєструватися"</li>
+                </ol>
+                <p><strong>Expected Result:</strong> Користувач успішно зареєстрований та перенаправлений у свій акаунт або бачить повідомлення про успішну реєстрацію.</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <p>© 2026 QA Platform</p>
+    <p>📞 (093) 797-94-86</p>
+    <p>📧 kovel@itstep.org</p>
+</footer>
+
+<script>
+    const themeToggle = document.getElementById("themeToggle");
+
+    if (localStorage.getItem("theme") === "light") {
+        document.body.classList.add("light-theme");
+        themeToggle.checked = true;
+    }
+
+    themeToggle.addEventListener("change", () => {
+        if (themeToggle.checked) {
+            document.body.classList.add("light-theme");
+            localStorage.setItem("theme", "light");
+        } else {
+            document.body.classList.remove("light-theme");
+            localStorage.setItem("theme", "dark");
+        }
+    });
+
+    function generateTestCase() {
+        const title = document.getElementById("title").value;
+        const preconditions = document.getElementById("preconditions").value;
+        const steps = document.getElementById("steps").value;
+        const expected = document.getElementById("expected").value;
+        const type = document.getElementById("type").value;
+
+        const resultBox = document.getElementById("resultBox");
+        const resultContent = document.getElementById("resultContent");
+
+        resultContent.innerHTML = `
+            <p><strong>Тип:</strong> ${type}</p>
+            <p><strong>Title:</strong> ${title || "—"}</p>
+            <p><strong>Preconditions:</strong> ${preconditions || "—"}</p>
+            <p><strong>Steps:</strong><br>${(steps || "—").replace(/\n/g, "<br>")}</p>
+            <p><strong>Expected Result:</strong><br>${expected || "—"}</p>
+        `;
+
+        resultBox.style.display = "block";
+    }
+
+    function clearForm() {
+        document.getElementById("title").value = "";
+        document.getElementById("preconditions").value = "";
+        document.getElementById("steps").value = "";
+        document.getElementById("expected").value = "";
+        document.getElementById("type").selectedIndex = 1;
+        document.getElementById("resultBox").style.display = "none";
+    }
+
+    function toggleAnswer() {
+        const answerBox = document.getElementById("answerBox");
+        if (answerBox.style.display === "block") {
+            answerBox.style.display = "none";
+        } else {
+            answerBox.style.display = "block";
+        }
+    }
+</script>
+
+</body>
+</html>

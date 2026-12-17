@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bag | QA Platform</title>
+    <style> {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0F1729;
+            color: #E8F1F5;
+            line-height: 1.6;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1F3A70 0%, #2A5AA0 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.1);
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #fff;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        nav {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #E8F1F5;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #FF006E;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #00D4FF;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .theme-switch-wrapper {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon {
+            width: 22px;
+            height: 22px;
+            transition: 0.3s ease;
+        }
+
+        .icon.moon {
+            fill: #8b5cf6;
+            stroke: #8b5cf6;
+            stroke-width: 1.5;
+        }
+
+        .icon.sun {
+            fill: #00d4ff;
+            stroke: #00d4ff;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+        }
+
+        .icon:hover {
+            transform: scale(1.15);
+        }
+
+        .theme-switch {
+            position: relative;
+            display: inline-block;
+            width: 58px;
+            height: 32px;
+        }
+
+        .theme-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            inset: 0;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 34px;
+            transition: 0.4s;
+        }
+
+        .slider::before {
+            content: "";
+            position: absolute;
+            height: 24px;
+            width: 24px;
+            left: 4px;
+            top: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.4s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        .theme-switch input:checked + .slider {
+            background: linear-gradient(90deg, #8ec5ff 0%, #b8d8ff 100%);
+        }
+
+        .theme-switch input:checked + .slider::before {
+            transform: translateX(25px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero h2 {
+            font-size: 2.2rem;
+            color: #00D4FF;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #B0BEC5;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section-card {
+            background: linear-gradient(135deg, #1F3A70 0%, #2A1F5A 100%);
+            border: 2px solid #7209B7;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .section-card h3 {
+            margin-top: 0;
+            color: #00D4FF;
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-card p,
+        .section-card li {
+            color: #D6E2EA;
+            font-size: 1rem;
+        }
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .example-box {
+            border-radius: 14px;
+            padding: 1.5rem;
+        }
+
+       
+        .label {
+            display: inline-block;
+            margin-bottom: 1rem;
+            padding: 0.35rem 0.8rem;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+    
+
+        .form-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .form-grid label {
+            font-weight: 600;
+            color: #E8F1F5;
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+
+        .form-grid input,
+        .form-grid textarea,
+        .form-grid select {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border-radius: 10px;
+            border: 1px solid #4B5D88;
+            background: #111B34;
+            color: #E8F1F5;
+            font-size: 1rem;
+            outline: none;
+            transition: border 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-grid input:focus,
+        .form-grid textarea:focus,
+        .form-grid select:focus {
+            border-color: #00D4FF;
+            box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.15);
+        }
+
+        .form-grid textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        button {
+            background: linear-gradient(135deg, #FF006E 0%, #7209B7 100%);
+            color: #fff;
+            border: none;
+            padding: 0.9rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(255, 0, 110, 0.25);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(255, 0, 110, 0.35);
+        }
+
+        .secondary-btn {
+            background: linear-gradient(135deg, #00D4FF 0%, #2A5AA0 100%);
+            box-shadow: 0 8px 20px rgba(0, 212, 255, 0.2);
+        }
+
+        .result-box {
+            margin-top: 1.5rem;
+            padding: 1.2rem;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #4B5D88;
+            display: none;
+        }
+
+        .result-box h4 {
+            margin-top: 0;
+            color: #00D4FF;
+        }
+
+        .task-box {
+            padding: 1.5rem;
+            border-radius: 14px;
+            background: rgba(114, 9, 183, 0.12);
+            border: 1px solid #7209B7;
+        }
+
+        .answer-box {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 12px;
+            background: rgba(0, 212, 255, 0.08);
+            border: 1px solid #00D4FF;
+        }
+
+         footer {
+            margin-top: 4rem;
+            padding: 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, #1F3A70 0%, #2A5AA0 100%);
+            color: #B0BEC5;
+            box-shadow: 0 -4px 15px rgba(0, 212, 255, 0.1);
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        body.light-theme {
+            background: linear-gradient(180deg, #f4f8ff 0%, #eaf3ff 100%);
+            color: #1b2a41;
+        }
+
+        body.light-theme header {
+            background: linear-gradient(135deg, #dbe8ff 0%, #cfe0ff 100%);
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.08);
+        }
+
+        body.light-theme header h1 {
+            color: #1b2a41;
+        }
+
+        body.light-theme nav a {
+            color: #1b2a41;
+        }
+
+        body.light-theme nav a:hover {
+            color: #0077cc;
+        }
+
+        body.light-theme nav a::after {
+            background-color: #8b5cf6;
+        }
+
+        body.light-theme .icon.moon {
+            fill: #7c3aed;
+            stroke: #7c3aed;
+        }
+
+        body.light-theme .icon.sun {
+            fill: #0284c7;
+            stroke: #0284c7;
+        }
+
+        body.light-theme .slider {
+            background: rgba(27, 42, 65, 0.1);
+            border: 1px solid rgba(27, 42, 65, 0.16);
+        }
+
+        body.light-theme .hero h2,
+        body.light-theme .section-card h3,
+        body.light-theme .result-box h4 {
+            color: #0077cc;
+        }
+
+        body.light-theme .hero p,
+        body.light-theme .section-card p,
+        body.light-theme .section-card li {
+            color: #4a5d7a;
+        }
+
+        body.light-theme .section-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+            border: 2px solid #b9d6ff;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
+        }
+
+        body.light-theme .bad-example {
+            background: rgba(255, 0, 110, 0.06);
+        }
+
+        body.light-theme .good-example {
+            background: rgba(0, 119, 204, 0.06);
+        }
+
+        body.light-theme .form-grid label {
+            color: #1b2a41;
+        }
+
+        body.light-theme .form-grid input,
+        body.light-theme .form-grid textarea,
+        body.light-theme .form-grid select {
+            background: #ffffff;
+            color: #1b2a41;
+            border: 1px solid #b9d6ff;
+        }
+
+        body.light-theme .form-grid input:focus,
+        body.light-theme .form-grid textarea:focus,
+        body.light-theme .form-grid select:focus {
+            border-color: #0077cc;
+            box-shadow: 0 0 0 3px rgba(0, 119, 204, 0.12);
+        }
+
+        body.light-theme .result-box {
+            background: #f8fbff;
+            border: 1px solid #b9d6ff;
+        }
+
+        body.light-theme .task-box {
+            background: rgba(139, 92, 246, 0.07);
+            border: 1px solid #8b5cf6;
+        }
+
+        body.light-theme .answer-box {
+            background: rgba(0, 119, 204, 0.06);
+            border: 1px solid #0077cc;
+        }
+
+        body.light-theme footer {
+            background: linear-gradient(135deg, #dbe8ff 0%, #cfe0ff 100%);
+            color: #1b2a41;
+            box-shadow: 0 -4px 15px rgba(37, 99, 235, 0.08);
+        }
+
+        body.light-theme footer p {
+            color: #1b2a41;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 2rem 1rem;
+            }
+
+            header h1 {
+                font-size: 2rem;
+            }
+
+            nav {
+                gap: 1rem;
+            }
+
+            .container {
+                padding: 2rem 1rem;
+            }
+
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+
+            .section-card {
+                padding: 1.3rem;
+            }
+
+            .button-row {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>QA Learning Platform</h1>
+    <nav>
+        <a href="index.html">Головна</a>
+        <a href="courses.html">Курси</a>
+        <a href="theory.html">Теорія</a>
+        <a href="interesting.html">Цікаве</a>
+        <a href="aboutus.html">Про нас</a>
+    </nav>
+
+    <div class="theme-switch-wrapper">
+        <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"></path>
+        </svg>
+
+        <label class="theme-switch">
+            <input type="checkbox" id="themeToggle">
+            <span class="slider"></span>
+        </label>
+
+        <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="4"></line>
+            <line x1="12" y1="20" x2="12" y2="23"></line>
+            <line x1="4.2" y1="4.2" x2="6.4" y2="6.4"></line>
+            <line x1="17.6" y1="17.6" x2="19.8" y2="19.8"></line>
+            <line x1="1" y1="12" x2="4" y2="12"></line>
+            <line x1="20" y1="12" x2="23" y2="12"></line>
+            <line x1="4.2" y1="19.8" x2="6.4" y2="17.6"></line>
+            <line x1="17.6" y1="6.4" x2="19.8" y2="4.2"></line>
+        </svg>
+    </div>
+</header>
+
+<div class="container">
+    <section class="hero">
+        <h2>Баг-репорт та його основи.</h2>
+        
+    </section>
+
+    <section class="section-card">
+        <h3>Баг - це...</h3>
+        <p>
+           <strong>Баг (bug)</strong> — це помилка, дефект або недолік у програмному забезпеченні (ПЗ), що викликає неправильну, непередбачувану поведінку програми або її аварійне завершення (падіння).  
+        </p>
+        <p>
+        <strong>Основні види багів:</strong>
+        </p>
+        <ul>
+            <li><strong>Функціональні баги:</strong> Програма працює не так, як задумано. Наприклад, кнопка «Купити» не реагує на натискання або калькулятор рахує неправильно</li>
+            <li><strong>Візуальні баги (UI/UX): </strong>Помилки відображення інтерфейсу: «з’їхала» верстка, неправильний шрифт, елементи накладаються один на одного.</li>
+            <li><strong>Баги продуктивності:</strong>Програма працює дуже повільно, зависає, довго вантажиться або споживає занадто багато оперативної пам'яті.</li>
+            <li><strong>Баги безпеки: </strong>Вразливості, що дозволяють несанкціонований доступ, витік даних або SQL-ін'єкції.</li>
+            <li><strong>Баги сумісності:</strong>Програма некоректно працює на певних пристроях, операційних системах (iOS/Android) або у різних браузерах.</li>
+            <li><strong>Логічні баги:</strong>Помилки в алгоритмах, які призводять до неправильних розрахунків або нескінченних циклів.</li>
+        </ul>
+    </section>
+
+    <section class="section-card">
+         <h3>Що ж таке баг-репорт?</h3>
+        <p>
+            <strong>Баг-репорт (Bug Report)</strong> – це технічний документ, що описує ситуацію або послідовність дій, що призвела до некоректної роботи об’єкта тестування, з вказанням причин і очікуваного результату. 
+        </p>
+        <p>
+           Розглянемо основні поля баг-репорта. 
+        </p>
+        <ul>
+            <li><strong>Summary (Тема)</strong>-це короткий опис бага.</li>
+            <li><strong>Environment (Оточення)</strong>-це атрибут дефекту, який вказує на якій платформі цей дефект відтворюється.</li>
+            <li><strong>Preconditions(Передумови)</strong>-це дії які були виконанні до початку відтворення.</li>
+            <li><strong>Steps To Reproduce (Кроки для відтворення)</strong>- це точно описати всі кроки, щоб можна було без проблем відтворити помилку. </li>
+            <li><strong>Expected result (Очікуваний результат)</strong>-вказується, як саме має працювати система.</li>
+            <li><strong>Actual result (Фактичний результат)</strong>– вказується що працює не так, в якому місці продукту і за яких умов (тобто, описуючи фактичний результат необхідно знову-таки відповісти на три питання Що? Де? Коли?).</li>
+            <li><strong>Attachments (Вкладення)</strong>скріншот, відео або лог-файл з вказаним у ньому багом.</li>
+            <li><strong>Severity (Серйозність дефекта)</strong>- це атрибут, що охарактеризовує вплив дефекту на працездатність додатку.</li>
+            <li><strong>Priority (Пріоритет дефекта)</strong>- це атрибут, що вказує на чергу виконання задачі або усунення дефекту.</li>
+            <li><strong>Status (Статус)</strong>- це основний атрибут, що визначає поточний стан бага. Відображає життєвий цикл бага від початкового стану до завершення. </li>
+        </ul>
+        </section>
+        
+     <section class="section-card">
+      <h3>Приклад правильного баг-репорту</h3>
+           <table style="width: 100%; border-collapse: collapse; font-family: sans-serif; border: 1px solid #ccc;">
+  <thead>
+    <tr style="background-color: #f2f2f2;">
+      <th style="padding: 12px; border: 1px solid #ccc; text-align: left; width: 25%;">Поле</th>
+      <th style="padding: 12px; border: 1px solid #ccc; text-align: left;">Деталі</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold;">Summary</td>
+      <td style="padding: 10px; border: 1px solid #ccc;">Кнопка "Купити" не активується після заповнення всіх обов'язкових полів у кошику</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold;">Environment</td>
+      <td style="padding: 10px; border: 1px solid #ccc;">Windows 11, Google Chrome v.123.0, Екран 1920x1080</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold;">Steps to Reproduce</td>
+      <td style="padding: 10px; border: 1px solid #ccc;">
+        <ol style="margin: 0; padding-left: 20px;">
+          <li>Відкрити головну сторінку магазину.</li>
+          <li>Додати будь-який товар у кошик.</li>
+          <li>Перейти до кошика.</li>
+          <li>Заповнити ПІБ, телефон та адресу доставки.</li>
+        </ol>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold;">Actual Result</td>
+      <td style="padding: 10px; border: 1px solid #ccc; color: #d9534f; font-weight: 500;">Кнопка "Купити" залишається сірою (неактивною), замовлення неможливо завершити.</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold;">Expected Result</td>
+      <td style="padding: 10px; border: 1px solid #ccc; color: #5cb85c; font-weight: 500;">Кнопка "Купити" стає активною (синього кольору) після валідації всіх полів.</td>
+    </tr>
+    <tr>
+      <td style="padding: 10px; border: 1px solid #ccc; font-weight: bold;">Severity / Priority</td>
+      <td style="padding: 10px; border: 1px solid #ccc;">
+        <span style="background-color: #d9534f; color: white; padding: 2px 6px; border-radius: 3px;">Critical</span> / 
+        <span style="background-color: #f0ad4e; color: white; padding: 2px 6px; border-radius: 3px;">High</span>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+        </section>
+
+        </div>
+
+     <section class="section-card">
+        <h3>💡 Рекомендації до вивчення.</h3>
+          <p><strong>Правило "Три-О": </strong> Що? Де? Коли? (Завжди використовуйте цей принцип у заголовках).</p>
+          <p><strong>Локалізація: </strong> Перед створенням репорту перевірте, чи повторюється баг на інших браузерах або пристроях.</p>
+          <p><strong>Лаконічність:</strong>Пишіть кроки чітко, уникайте зайвих слів ("будь ласка", "натисніть на красиву кнопочку").</p>
+          <p><strong>Один баг — один репорт: </strong> Не змішуйте кілька різних помилок в одному документі.</p>
+          <p><strong>Скріншоти:</strong>Завжди виділяйте область помилки на скріншоті стрілкою або рамкою.</p>
+       
+    </section>
+
+    <section class="section-card">
+        <h3>Чи була для вас корисною информація?</h3>
+        <div class="task-box">
+    <form>
+        
+        <div class="option">
+            <input type="radio" id="yes" name="useful" value="так">
+            <label for="yes">Так</label>
+        </div>
+
+        <div class="option">
+            <input type="radio" id="no" name="useful" value="ні">
+            <label for="no">Ні</label>
+        </div>
+
+        <button type="submit" class="save-button">Зберегти</button>
+    </form>
+   </section>
+</div>
+            
+
+<footer>
+    <p>© 2026 QA Platform</p>
+    <p>📞 (093) 797-94-86</p>
+    <p>📧 kovel@itstep.org</p>
+</footer>
+
+<script>
+    const themeToggle = document.getElementById("themeToggle");
+
+    if (localStorage.getItem("theme") === "light") {
+        document.body.classList.add("light-theme");
+        themeToggle.checked = true;
+    }
+
+    themeToggle.addEventListener("change", () => {
+        if (themeToggle.checked) {
+            document.body.classList.add("light-theme");
+            localStorage.setItem("theme", "light");
+        } else {
+            document.body.classList.remove("light-theme");
+            localStorage.setItem("theme", "dark");
+        }
+    });
+
+    function generateTestCase() {
+        const title = document.getElementById("title").value;
+        const preconditions = document.getElementById("preconditions").value;
+        const steps = document.getElementById("steps").value;
+        const expected = document.getElementById("expected").value;
+        const type = document.getElementById("type").value;
+
+        const resultBox = document.getElementById("resultBox");
+        const resultContent = document.getElementById("resultContent");
+
+        resultContent.innerHTML = `
+            <p><strong>Тип:</strong> ${type}</p>
+            <p><strong>Title:</strong> ${title || "—"}</p>
+            <p><strong>Preconditions:</strong> ${preconditions || "—"}</p>
+            <p><strong>Steps:</strong><br>${(steps || "—").replace(/\n/g, "<br>")}</p>
+            <p><strong>Expected Result:</strong><br>${expected || "—"}</p>
+        `;
+
+        resultBox.style.display = "block";
+    }
+
+    function clearForm() {
+        document.getElementById("title").value = "";
+        document.getElementById("preconditions").value = "";
+        document.getElementById("steps").value = "";
+        document.getElementById("expected").value = "";
+        document.getElementById("type").selectedIndex = 1;
+        document.getElementById("resultBox").style.display = "none";
+    }
+
+    function toggleAnswer() {
+        const answerBox = document.getElementById("answerBox");
+        if (answerBox.style.display === "block") {
+            answerBox.style.display = "none";
+        } else {
+            answerBox.style.display = "block";
+        }
+    }
+</script>
+
+</body>
+</html>

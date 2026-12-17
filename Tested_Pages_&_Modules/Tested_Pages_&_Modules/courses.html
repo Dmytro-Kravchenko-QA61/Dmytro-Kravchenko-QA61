@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA Platform</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0F1729;
+            color: #E8F1F5;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1F3A70 0%, #2A5AA0 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            color: #fff;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        nav {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #E8F1F5;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #FF006E;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #00D4FF;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .icon {
+            width: 22px;
+            height: 22px;
+            transition: 0.3s ease;
+        }
+
+        .icon.moon {
+            fill: #8b5cf6;
+            stroke: #8b5cf6;
+            stroke-width: 1.5;
+        }
+
+        .icon.sun {
+            fill: #00d4ff;
+            stroke: #00d4ff;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+        }
+
+        .icon:hover {
+            transform: scale(1.15);
+        }
+
+        .theme-switch {
+            position: relative;
+            display: inline-block;
+            width: 58px;
+            height: 32px;
+        }
+
+        .theme-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            inset: 0;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 34px;
+            transition: 0.4s;
+        }
+
+        .slider::before {
+            content: "";
+            position: absolute;
+            height: 24px;
+            width: 24px;
+            left: 4px;
+            top: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.4s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        .theme-switch input:checked+.slider {
+            background: linear-gradient(90deg, #8ec5ff 0%, #b8d8ff 100%);
+        }
+
+        .theme-switch input:checked+.slider::before {
+            transform: translateX(25px);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .text-block {
+            padding: 15px;
+            border: 1px solid #585656;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+            margin-bottom: 30px;
+            background:linear-gradient(135deg, #1F3A70 0%, #2A1F5A 100%);
+        }
+
+        .line {
+            border-bottom: 1px solid #ccc;
+            margin-bottom: 8px;
+            padding-bottom: 5px;
+        }
+
+        .line:hover{
+            background-color:linear-gradient(135deg, #1F3A70 0%, #2A1F5A 100%);
+            border-bottom:#00D4FF ;
+            padding-left: 10px;
+        }
+
+        .second-title {
+            text-align: left;
+            font-size: 20px;
+            font-weight: 550;
+        }
+
+        .btn1 {
+            background: linear-gradient(135deg, #FF006E 0%, #7209B7 100%);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 30px;
+            width: fit-content;
+            margin: 0 auto;
+            transition: all 0.3s ease;
+            outline: 2px solid transparent;
+        }
+
+        .btn1:hover {
+          outline-color: #7209B7;
+          transform: translateY(-2px);
+          box-shadow: 0 8px 20px rgba(255, 0, 110, 0.4);
+        }
+       
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .description {
+            margin-bottom: 4rem;
+        }
+
+        .description h2 {
+            font-size: 2rem;
+            color: #00D4FF;
+            margin-bottom: 1rem;
+        }
+
+        .description p {
+            font-size: 1.1rem;
+            color: #B0BEC5;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin-top: 20px;
+            margin-bottom: 50px;
+        }
+
+        .features {
+            justify-content: space-between;
+            display: flex;
+            flex-direction: column;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .bottom {
+            margin-top: 10px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price-box {
+            border: 1px solid #ccc;
+            padding: 5px 10px;
+            border-radius: 8px;
+            margin-right: 15px;
+        }
+
+        .price {
+            font-weight: bold;
+        }
+
+        .price1 {
+            font-weight: bold;
+        }
+
+        .badge {
+            border: 1px solid #ccc;
+            padding: 5px 10px;
+            border-radius: 8px;
+            text-align: center;
+            width: 230px;
+            height: 60px;
+        }
+
+        .badges {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            justify-content: center;
+            max-width: 400px;
+            margin: 0 auto;
+            align-items: center;
+            margin-left: 180px;
+        }
+
+        .feature-box {
+            background: linear-gradient(135deg, #1F3A70 0%, #2A1F5A 100%);
+            border: 2px solid #7209B7;
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .middle {
+            display: flex;
+            margin-right: 240px;
+        }
+
+        .text {
+            text-align: left;
+            margin-top: 5px;
+        }
+
+        .mytext li {
+            line-height: 2.6;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-10px);
+            border-color: #FF006E;
+            box-shadow: 0 12px 30px rgba(255, 0, 110, 0.2);
+            background: linear-gradient(135deg, #2A5AA0 0%, #7209B7 100%);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #00D4FF 0%, #2A5AA0 100%);
+            color: #fff;
+            border-radius: 10px;
+            padding: 10px 30px;
+            outline: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+                
+        .btn:hover {
+            outline-color: #00D4FF;
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 212, 255, 0.4);
+        }
+
+
+
+
+
+        .feature-box h3 {
+            color: #00D4FF;
+            font-size: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .feature-box p {
+            color: #B0BEC5;
+            font-size: 1rem;
+        }
+
+        .cta {
+            margin-top: 3rem;
+        }
+
+        .cta button {
+            background: linear-gradient(135deg, #FF006E 0%, #7209B7 100%);
+            color: #fff;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(255, 0, 110, 0.3);
+        }
+
+        .cta button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 30px rgba(255, 0, 110, 0.5);
+        }
+
+        .cta button:active {
+            transform: scale(0.98);
+        }
+
+        footer {
+            outline: 2px solid red;
+
+            margin-top: 50px;
+            padding: 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, #1F3A70 0%, #2A5AA0 100%);
+            color: #B0BEC5;
+            box-shadow: 0 -4px 15px rgba(0, 212, 255, 0.1);
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        .theme-switch-wrapper {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-label {
+            font-size: 1.1rem;
+        }
+
+        .theme-switch {
+            position: relative;
+            display: inline-block;
+            width: 58px;
+            height: 32px;
+        }
+
+        .theme-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            inset: 0;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 34px;
+            transition: 0.4s;
+        }
+
+        .slider::before {
+            content: "";
+            position: absolute;
+            height: 24px;
+            width: 24px;
+            left: 4px;
+            top: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.4s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        .theme-switch input:checked+.slider {
+            background: linear-gradient(90deg, #8ec5ff 0%, #b8d8ff 100%);
+        }
+
+        .theme-switch input:checked+.slider::before {
+            transform: translateX(25px);
+        }
+
+
+        body.light-theme {
+            background: linear-gradient(180deg, #f4f8ff 0%, #eaf3ff 100%);
+            color: #1b2a41;
+        }
+
+        body.light-theme header {
+            background: linear-gradient(135deg, #dbe8ff 0%, #cfe0ff 100%);
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.08);
+        }
+
+        body.light-theme header h1 {
+            color: #1b2a41;
+        }
+
+        body.light-theme nav a {
+            color: #1b2a41;
+        }
+
+        body.light-theme nav a:hover {
+            color: #0077cc;
+        }
+
+        body.light-theme nav a::after {
+            background-color: #8b5cf6;
+        }
+
+        body.light-theme .description h2 {
+            color: #0077cc;
+        }
+
+        body.light-theme .description p {
+            color: #4a5d7a;
+        }
+
+        body.light-theme .btn1 {
+            display: inline-block;
+            border: 3px solid #8998e2;
+            font-size: 20px;
+            padding: 10px 15px;
+            background:linear-gradient(135deg, #FF006E 0%, #7209B7 100%);
+            color: white;
+
+            border-radius: 20px;
+            cursor: pointer;
+            max-width: 100%;
+        }
+
+        body.light-theme .text-block {
+            color: black;
+            -webkit-text-stroke: 0.1px black;
+            padding: 15px;
+            border: 1px solid #585656;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+            margin-bottom: 30px;
+            background: linear-gradient(90deg, #8ec5ff 0%, #b8d8ff 100%);
+        }
+
+        body.light-theme .feature-box {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+            border: 2px solid #b9d6ff;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
+        }
+
+        body.light-theme .btn {
+            display: inline-block;
+            border: 3px solid #b9d6ff;
+            font-size: 20px;
+            padding: 10px 15px;
+            background:linear-gradient(135deg, #00D4FF 0%, #2A5AA0 100%);;
+            color: white;
+            -webkit-text-stroke: 0.1px black;
+            border-radius: 20px;
+            cursor: pointer;
+
+        }
+
+        body.price-box {
+            border: 1px solid #ccc;
+            padding: 5px 10px;
+            border-radius: 8px;
+            background: #f5f5f5;
+        }
+
+        body.light-theme .feature-box:hover {
+            border-color: #8b5cf6;
+            box-shadow: 0 12px 30px rgba(139, 92, 246, 0.18);
+            background: linear-gradient(135deg, #eef6ff 0%, #f8f4ff 100%);
+        }
+
+        body.light-theme .feature-box h3 {
+            color: #0077cc;
+        }
+
+        body.light-theme .feature-box p {
+            color: #4a5d7a;
+        }
+
+        body.light-theme .cta button {
+            background: linear-gradient(135deg, #0077cc 0%, #8b5cf6 100%);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+        }
+
+        body.light-theme footer {
+            background: linear-gradient(135deg, #dbe8ff 0%, #cfe0ff 100%);
+            color: #1b2a41;
+            box-shadow: 0 -4px 15px rgba(37, 99, 235, 0.08);
+        }
+
+        body.light-theme footer p {
+            color: #1b2a41;
+        }
+
+        body.light-theme .slider {
+            background: rgba(27, 42, 65, 0.1);
+            border: 1px solid rgba(27, 42, 65, 0.16);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>QA Learning Platform</h1>
+        <nav>
+            <a href="home.html">Головна</a>
+            <a href="courses.html" class="active">Курси</a>
+            <a href="theory.html">Теорія</a>
+            <a href="interesting.html">Цікаве</a>
+            <a href="aboutus.html">Про нас</a>
+        </nav>
+        <div class="theme-switch-wrapper">
+            <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"></path>
+            </svg>
+
+            <label class="theme-switch">
+                <input type="checkbox" id="themeToggle">
+                <span class="slider"></span>
+            </label>
+
+            <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="4"></line>
+                <line x1="12" y1="20" x2="12" y2="23"></line>
+                <line x1="4.2" y1="4.2" x2="6.4" y2="6.4"></line>
+                <line x1="17.6" y1="17.6" x2="19.8" y2="19.8"></line>
+                <line x1="1" y1="12" x2="4" y2="12"></line>
+                <line x1="20" y1="12" x2="23" y2="12"></line>
+                <line x1="4.2" y1="19.8" x2="6.4" y2="17.6"></line>
+                <line x1="17.6" y1="6.4" x2="19.8" y2="4.2"></line>
+            </svg>
+        </div>
+    </header>
+    </div>
+    </header>
+
+
+    <div class="container">
+        <section class="description">
+            <h2>Онлайн курс</h2>
+            <h1>Тестувальник Програмного Забезпечення (QA)</h1>
+            <p>На курсі "QA" ви навчитеся знаходити помилки в роботі сайтів та додатків та забезпечувати якість продукту
+                та його процесів</p>
+        </section>
+
+        <div class="text-block">
+            <div class="first-title">
+                <h1><b>Програма онлайн курсу</b> </h1>
+            </div>
+            <div class="second-title">
+                <p class="line">Огляд IT-бізнесу: технології та терміни</p>
+                <p class="line">Фази тестування процесу розробки програмного забезпечення</p>
+                <p class="line">Роль та місце QA/QC в процесі розробки програмного забезпечення</p>
+                <p class="line">Цілі та завдання QA/QC інженера в команді</p>
+                <p class="line">Основні підходи, технології</p>
+                <p class="line">Defect, Error, Bug, Failure</p>
+                <p class="line">Життєвий цикл дефектів</p>
+                <p class="line">Тестове середовище</p>
+                <p class="line">Типи тестів. Організація тестування</p>
+                <p class="line">Тестування складних програмних рішень і комплексних систем</p>
+                <p class="line">Робота з bug tracking systems</p>
+                <p class="line">QA процес: ініціалізація, цілі, пріоритети, терміни, ризики</p>
+                <p class="line">Огляд системи контролю версій GIT</p>
+                <p class="line">Огляд методології SCRUM</p>
+                <p class="line">Основи системного адміністрування та мережевих технологій</p>
+                <p class="line">Вступ в теорію баз даних</p>
+                <p class="line">Запити SELECT, INSERT, UPDATE, DELETE</p>
+                <p class="line">Функції агрегування, процедури, функції</p>
+                <p class="line">Резюме. Співбесіда. Стратегія успішного проходження</p>
+            </div>
+
+            <div class="btn1">
+                <a href="деталі.html">Завантажити детальну программу</a>
+            </div>
+
+
+        </div>
+
+        <section class="features">
+
+            <div class="feature-box">
+                <div class="top">
+                    <h3>👥 Груповий онлайн курс</h3>
+                </div>
+
+                <div class="middle">
+                    <div class="text">
+                        <ul class="mytext">
+                            <li>Групи до 8 чоловік</li>
+                            <li>Практика командної роботи</li>
+                            <li>Фіксований графік занять</li>
+                        </ul>
+                    </div>
+
+
+                    <div class="badges">
+                        <div class="badge"><b>Тривалість:<br> 6 місяців </br></b></div>
+                        <div class="badge"><b>Графік:<br> 2 рази на тиждень </br></b></div>
+                        <div class="badge"><b>Оплата частинами<br> Ціна:599₴</b></div>
+                        <div class="badge"><b>Час занять:<br> 18:00 - 21:00</b></div>
+                        <div class="badge"><b>Вік:<br> 16-60 років </br></b></div>
+                        <div class="badge"><b>Повна оплата <br>Ціна:3000₴</br></b></div>
+                    </div>
+
+
+                </div>
+
+                <div class="bottom">
+                    <a href="заявка.html" class="btn">Залишити заявку</a>
+
+                </div>
+            </div>
+            </a>
+
+
+            <div class="feature-box">
+                <div class="top">
+                    <h3>👤 Персональний онлайн курс</h3>
+                </div>
+
+                <div class="middle">
+                    <div class="text">
+                        <ul class="mytext">
+                            <li>Індивідуальний підхід</li>
+                            <li>Постійна онлайн підтримка</li>
+                            <li>Гнучкий графік зайнять</li>
+                        </ul>
+                    </div>
+
+
+                    <div class="badges">
+                        <div class="badge"><b>Тривалість:<br> 3-12 місяців </br></b></div>
+                        <div class="badge"><b>Графік:<br> 1-4 рази на тиждень </br></b></div>
+                        <div class="badge"><b>Оплата частинами<br> Ціна:999₴міс</b></div>
+                        <div class="badge"><b>Час занять:<br> Плаваючий</b></div>
+                        <div class="badge"><b>Вік:<br> 16-60 років </br></b></div>
+                        <div class="badge"><b>Повна оплата <br>Ціна:6000₴</br></b></div>
+                    </div>
+
+
+                </div>
+
+                <div class="bottom">
+                    <a href="заявка.html" class="btn">Залишити заявку</a>
+
+                </div>
+
+            </div>
+            </a>
+
+        </section>
+
+
+
+
+
+
+    </div>
+
+    <footer>
+        <p>© 2026 QA Platform</p>
+        <p>📞 (093) 797-94-86</p>
+        <p>📧kovel@itstep.org</p>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById("themeToggle");
+
+        if (localStorage.getItem("theme") === "light") {
+            document.body.classList.add("light-theme");
+            themeToggle.checked = true;
+        }
+
+        themeToggle.addEventListener("change", () => {
+            if (themeToggle.checked) {
+                document.body.classList.add("light-theme");
+                localStorage.setItem("theme", "light");
+            } else {
+                document.body.classList.remove("light-theme");
+                localStorage.setItem("theme", "dark");
+            }
+        });
+    </script>
+
+</body>
+
+</html>

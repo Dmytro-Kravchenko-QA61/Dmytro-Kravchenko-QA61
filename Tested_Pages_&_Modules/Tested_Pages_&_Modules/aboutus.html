@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Про нас | QA Platform</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0F1729;
+            color: #E8F1F5;
+            line-height: 1.6;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        /* ── HEADER ── */
+        header {
+            background: linear-gradient(135deg, #1F3A70 0%, #2A5AA0 100%);
+            padding: 1.5rem 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.1);
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #fff;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #E8F1F5;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #FF006E;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover, nav a.active {
+            color: #00D4FF;
+        }
+
+        nav a:hover::after, nav a.active::after {
+            width: 100%;
+        }
+
+        nav a.active::after {
+            background-color: #00D4FF;
+        }
+
+        .theme-switch-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon {
+            width: 22px;
+            height: 22px;
+            transition: 0.3s ease;
+        }
+
+        .icon.moon { fill: #8b5cf6; stroke: #8b5cf6; stroke-width: 1.5; }
+        .icon.sun { fill: #00d4ff; stroke: #00d4ff; stroke-width: 1.8; stroke-linecap: round; }
+        .icon:hover { transform: scale(1.15); }
+
+        .theme-switch { position: relative; display: inline-block; width: 58px; height: 32px; }
+        .theme-switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute; inset: 0; cursor: pointer;
+            background: rgba(255, 255, 255, 0.25); border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 34px; transition: 0.4s;
+        }
+        .slider::before {
+            content: ""; position: absolute; height: 24px; width: 24px; left: 4px; top: 3px;
+            background: white; border-radius: 50%; transition: 0.4s; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+        }
+        .theme-switch input:checked + .slider { background: linear-gradient(90deg, #8ec5ff 0%, #b8d8ff 100%); }
+        .theme-switch input:checked + .slider::before { transform: translateX(25px); }
+
+        /* ── MAIN LAYOUT ── */
+        .container { max-width: 1200px; margin: 0 auto; padding: 4rem 2rem; }
+        .hero { text-align: center; margin-bottom: 3rem; }
+        .hero h2 { font-size: 2.2rem; color: #00D4FF; margin-bottom: 1rem; }
+        .hero p { font-size: 1.1rem; color: #B0BEC5; max-width: 800px; margin: 0 auto; }
+
+        .section-card {
+            background: linear-gradient(135deg, #1F3A70 0%, #2A1F5A 100%);
+            border: 2px solid #7209B7; border-radius: 16px; padding: 2rem; margin-bottom: 2rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.4s ease, border 0.4s ease;
+        }
+        .section-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28); }
+        .section-card h3 { margin-top: 0; color: #00D4FF; font-size: 1.6rem; margin-bottom: 1rem; }
+        .section-card p, .section-card li { color: #D6E2EA; font-size: 1rem; }
+
+        /* ── MISSION BLOCK ── */
+        .mission-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+        .mission-item {
+            background: rgba(255, 255, 255, 0.04); border: 1px solid #4B5D88; border-radius: 14px;
+            padding: 1.5rem; text-align: center; transition: all 0.3s ease;
+        }
+        .mission-item:hover { transform: translateY(-4px); border-color: #00D4FF; box-shadow: 0 8px 20px rgba(0, 212, 255, 0.12); }
+        .mission-icon { font-size: 2.4rem; margin-bottom: 0.8rem; }
+        .mission-item h4 { margin: 0 0 0.5rem; color: #00D4FF; font-size: 1.1rem; }
+        .mission-item p { color: #B0BEC5; font-size: 0.95rem; margin: 0; }
+
+        /* ── TEAM GRID ── */
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+        .team-card {
+            background: rgba(255, 255, 255, 0.04); border: 1px solid #4B5D88; border-radius: 16px;
+            padding: 1.8rem 1.2rem; text-align: center; transition: all 0.3s ease;
+        }
+        .team-card:hover { transform: translateY(-4px); border-color: #7209B7; box-shadow: 0 8px 24px rgba(114, 9, 183, 0.2); }
+        .team-photo {
+            width: 100px; height: 100px; border-radius: 50%; object-fit: cover; margin: 0 auto 1rem;
+            display: block; border: 3px solid #7209B7; background-color: rgba(255, 255, 255, 0.1);
+        }
+        .team-card h4 { margin: 0 0 0.3rem; color: #E8F1F5; font-size: 1.1rem; }
+        .team-card .role { color: #B0BEC5; font-size: 0.85rem; margin-bottom: 1rem; }
+        
+        .team-contacts {
+            display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem;
+            padding-bottom: 1rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .team-contacts a {
+            color: #8ccfff;
+            text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; gap: 0.4rem;
+            transition: color 0.2s ease;
+        }
+        .team-contacts span {
+            color: #8ccfff;
+            text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; gap: 0.4rem;
+            transition: color 0.2s ease; cursor: default;
+        }
+        .team-contacts a:hover { color: #31f061; text-decoration: underline; }
+        .team-card p { color: #B0BEC5; font-size: 0.88rem; margin: 0; }
+
+        /* ── STATS ── */
+        .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+        .stat-box { text-align: center; padding: 1.5rem 1rem; border-radius: 14px; background: rgba(255, 255, 255, 0.04); border: 1px solid #4B5D88; transition: all 0.3s ease; }
+        .stat-box:hover { border-color: #FF006E; box-shadow: 0 6px 18px rgba(255, 0, 110, 0.15); }
+        .stat-number { font-size: 2.4rem; font-weight: 800; background: linear-gradient(135deg, #FF006E, #00D4FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .stat-label { color: #B0BEC5; font-size: 0.9rem; margin-top: 0.3rem; }
+
+        /* ── VALUES ── */
+        .values-list { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.8rem; }
+        .values-list li { display: flex; align-items: flex-start; gap: 0.8rem; background: rgba(255, 255, 255, 0.03); border: 1px solid #4B5D88; border-radius: 10px; padding: 0.8rem 1rem; transition: all 0.25s ease; }
+        .values-list li:hover { border-color: #00D4FF; background: rgba(0, 212, 255, 0.05); }
+        .values-list .v-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 0.1rem; }
+        .values-list .v-text strong { color: #00D4FF; display: block; margin-bottom: 0.2rem; }
+        .values-list .v-text span { color: #B0BEC5; font-size: 0.92rem; }
+
+        footer {
+            margin-top: 4rem;
+            padding: 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, #1F3A70 0%, #2A5AA0 100%);
+            color: #B0BEC5;
+            box-shadow: 0 -4px 15px rgba(0, 212, 255, 0.1);
+        }
+        footer p {
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        /* ── LIGHT THEME ── */
+        body.light-theme { background: linear-gradient(180deg, #f4f8ff 0%, #eaf3ff 100%); color: #1b2a41; }
+        body.light-theme header { background: linear-gradient(135deg, #dbe8ff 0%, #cfe0ff 100%); box-shadow: 0 4px 15px rgba(37, 99, 235, 0.08); }
+        body.light-theme header h1, body.light-theme nav a { color: #1b2a41; }
+        body.light-theme nav a:hover, body.light-theme nav a.active { color: #0077cc; }
+        body.light-theme nav a::after { background-color: #8b5cf6; }
+        body.light-theme nav a.active::after { background-color: #0077cc; }
+        body.light-theme .icon.moon { fill: #7c3aed; stroke: #7c3aed; }
+        body.light-theme .icon.sun { fill: #0284c7; stroke: #0284c7; }
+        body.light-theme .slider { background: rgba(27, 42, 65, 0.1); border: 1px solid rgba(27, 42, 65, 0.16); }
+        
+        body.light-theme .hero h2, body.light-theme .section-card h3, body.light-theme .mission-item h4 { color: #0077cc; }
+        body.light-theme .hero p, body.light-theme .section-card p, body.light-theme .section-card li, body.light-theme .mission-item p, body.light-theme .team-card p, body.light-theme .team-card .role, body.light-theme .stat-label { color: #4a5d7a; }
+        body.light-theme .team-card h4 { color: #1b2a41; }
+        
+        body.light-theme .team-contacts a, body.light-theme .team-contacts span { color: #0077cc; }
+        body.light-theme .team-contacts a:hover { color: #4506f1; text-decoration: underline; }
+
+        body.light-theme .section-card { background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%); border: 2px solid #b9d6ff; box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12); }
+        body.light-theme .mission-item, body.light-theme .team-card, body.light-theme .stat-box, body.light-theme .values-list li { background: #ffffff; border-color: #b9d6ff; }
+        body.light-theme .team-photo { border-color: #b9d6ff; }
+        body.light-theme .team-contacts { border-bottom-color: rgba(27, 42, 65, 0.1); }
+        body.light-theme .values-list .v-text strong { color: #0077cc; }
+        body.light-theme .values-list .v-text span { color: #4a5d7a; }
+        body.light-theme footer {
+            background: linear-gradient(135deg, #dbe8ff 0%, #cfe0ff 100%);
+            color: #1b2a41;
+            box-shadow: 0 -4px 15px rgba(37, 99, 235, 0.08);
+        }
+        body.light-theme footer p { color: #1b2a41; font-size: 0.95rem; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            header { flex-direction: column; padding: 2rem 1rem; gap: 1.5rem; }
+            header h1 { font-size: 1.8rem; }
+            .container { padding: 2rem 1rem; }
+            .hero h2 { font-size: 1.8rem; }
+            .section-card { padding: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>QA Learning Platform</h1>
+    <nav>
+        <a href="home.html">Головна</a>
+        <a href="courses.html">Курси</a>
+        <a href="theory.html">Теорія</a>
+        <a href="interesting.html">Цікаве</a>
+        <a href="aboutus.html">Про нас</a>
+    </nav>
+    <div class="theme-switch-wrapper">
+        <svg class="icon moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"></path></svg>
+        <label class="theme-switch"><input type="checkbox" id="themeToggle"><span class="slider"></span></label>
+        <svg class="icon sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="23"></line><line x1="4.2" y1="4.2" x2="6.4" y2="6.4"></line><line x1="17.6" y1="17.6" x2="19.8" y2="19.8"></line><line x1="1" y1="12" x2="4" y2="12"></line><line x1="20" y1="12" x2="23" y2="12"></line><line x1="4.2" y1="19.8" x2="6.4" y2="17.6"></line><line x1="17.6" y1="6.4" x2="19.8" y2="4.2"></line></svg>
+    </div>
+</header>
+
+<div class="container">
+    <section class="hero">
+        <h2>Про нас</h2>
+        <p>QA Learning Platform — це освітній проєкт для тих, хто хоче стати QA-інженером або вдосконалити свої навички тестування. Ми допомагаємо розібратися у світі якості програмного забезпечення з нуля і до впевненого рівня.</p>
+    </section>
+
+    <section class="section-card">
+        <h3>Наша місія</h3>
+        <p>Ми віримо, що якісна освіта у сфері QA має бути доступною, практичною та зрозумілою. Наша платформа поєднує теорію з реальними прикладами, щоб кожен навчався ефективно та із задоволенням.</p>
+        <div class="mission-grid">
+            <div class="mission-item">
+                <div class="mission-icon">🎯</div>
+                <h4>Практичний підхід</h4>
+                <p>Усі матеріали побудовані на реальних кейсах та прикладах із галузі</p>
+            </div>
+            <div class="mission-item">
+                <div class="mission-icon">📚</div>
+                <h4>Структурована теорія</h4>
+                <p>Від базових понять до складних тем — покроково та зрозуміло</p>
+            </div>
+            <div class="mission-item">
+                <div class="mission-icon">🤝</div>
+                <h4>Спільнота</h4>
+                <p>Навчання разом з однодумцями та підтримка на кожному кроці</p>
+            </div>
+            <div class="mission-item">
+                <div class="mission-icon">🚀</div>
+                <h4>Кар'єрний старт</h4>
+                <p>Допомагаємо знайти першу роботу в IT та розвиватися далі</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-card">
+        <h3>QA Platform у цифрах</h3>
+        <div class="stats-row">
+            <div class="stat-box">
+                <div class="stat-number">850+</div>
+                <div class="stat-label">Студентів навчається</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">45+</div>
+                <div class="stat-label">Тем та модулів</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">150+</div>
+                <div class="stat-label">Практичних завдань</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">3</div>
+                <div class="stat-label">Роки досвіду</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-card">
+        <h3>Наша команда</h3>
+        <p>Це наша команда майбутніх QA-спеціалістів. Ми прийшли до нашої мрії з різних сфер діяльності, але нас всіх об'єднав інтерес до пізнання нових горизонтів у вивченні IT-технологій. Коли пізнаєш щось нове, розкриваєшся як особистість. Усвідомлюєш, що твоя робота важлива і допомагає в різних сферах не тільки клієнтам, але й простим людям. Перед нами відкрився різноманітний світ нової професії. Звичайно, є складнощі, але впоравшись з кожною з них, ми отримуємо відповідно досвід, розширюється світогляд, коло спілкування. Дуже важливо навчитися працювати в команді, бути комунікабельним, спостережливим, витривалим і уважним. Тому наша сила - це команда однодумців, які цікавляться власним розвитком і кар'єрними можливостями!</p>
+        <div class="team-grid">
+            <div class="team-card">
+                <img src="img/alenaburtysh.jpg" alt="Буртиш Альона Віталіївна" class="team-photo">
+                <h4>Буртиш Альона Віталіївна</h4>
+                <div class="role">Розробка та наповнення сторінки "Тест-кейси"</div>
+                <div class="team-contacts">
+                    <a href="mailto:alenaburtysh17@gmail.com">alenaburtysh17@gmail.com</a>
+                    <span>+380961008076</span>
+                </div>
+                <p>Досвідчений QA-інженер з 5-річним стажем. Розробляє навчальні матеріали та тест-кейси для студентів.</p>
+            </div>
+            <div class="team-card">
+                <img src="img/mariya-kinakh.jpg" alt="Мар'яна Кінах" class="team-photo">
+                <h4>Мар'яна Кінах</h4>
+                <div class="role">Розробка та наповнення сторінки "Головна"</div>
+                <div class="team-contacts">
+                    <a href="mailto:mariankakinakh24@gmail.com">mariankakinakh24@gmail.com</a>
+                    <span>+380935526229</span>
+                </div>
+                <p>Спеціаліст з ручного тестування. Створює контент для початківців у сфері якості програмного забезпечення.</p>
+            </div>
+            <div class="team-card">
+                <img src="img/mykola-pugach.jpg" alt="Пугач Микола Миколайович" class="team-photo">
+                <h4>Пугач Микола Миколайович</h4>
+                <div class="role">Розробка та наповнення сторінки "Курси"</div>
+                <div class="team-contacts">
+                    <a href="mailto:kolapugach10@gmail.com">kolapugach10@gmail.com</a>
+                    <span>+380677486912</span>
+                </div>
+                <p>Експерт з автоматизації тестування. Розробляє курси з Python та Java для QA-інженерів.</p>
+            </div>
+            <div class="team-card">
+                <img src="img/inna-shevchenko.jpg" alt="Інна Шевченко" class="team-photo">
+                <h4>Інна Шевченко</h4>
+                <div class="role">Розробка та наповнення сторінки "Баг-репорти"</div>
+                <div class="team-contacts">
+                    <a href="mailto:sheva19890802@gmail.com">sheva19890802@gmail.com</a>
+                    <span>+380979702589</span>
+                </div>
+                <p>HR-спеціаліст та ментор. Допомагає студентам складати резюме та готуватися до технічних співбесід.</p>
+            </div>
+            <div class="team-card">
+                <img src="img/dmytro-kravchenko.jpg" alt="Кравченко Дмитро Юрійович " class="team-photo">
+                <h4>Кравченко Дмитро Юрійович</h4>
+                <div class="role">Розробка та наповнення сторінки "Теорія"</div>
+                <div class="team-contacts">
+                    <a href="mailto:windowlightbox@gmail.com">windowlightbox@gmail.com</a>
+                    <span>+380978360404</span>
+                </div>
+                <p>UX/UI дизайнер. Забезпечує зручність та привабливість навчальної платформи для користувачів.</p>
+            </div>
+            <div class="team-card">
+                <img src="https://via.placeholder.com/150" alt="Ігор Мельник" class="team-photo">
+                <h4>Ігор Мельник</h4>
+                <div class="role">Розробка та наповнення сторінки "Цікаве"</div>
+                <div class="team-contacts">
+                    <a href="mailto:igor@qa.platform">igor@qa.platform</a>
+                    <span>+380938889900</span>
+                </div>
+                <p>QA-рев'юер. Перевіряє якість контенту та надає детальний фідбек студентам платформи.</p>
+            </div>
+            <div class="team-card">
+                <img src="img/marina-kornienko.jpg" alt="Корнієнко Марина Іванівна" class="team-photo">
+                <h4>Корнієнко Марина Іванівна</h4>
+                <div class="role">Розробка та наповнення сторінки "Про нас"</div>
+                <div class="team-contacts">
+                    <a href="mailto:marinakornienko067@gmail.com">marinakornienko067@gmail.com</a>
+                    <span>+380678769765</span>
+                </div>
+                <p>Community менеджер. Керує Telegram-спільнотою та організовує Q&A сесії для студентів.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-card">
+        <h3>Наші цінності</h3>
+        <ul class="values-list">
+            <li>
+                <span class="v-icon">✅</span>
+                <div class="v-text">
+                    <strong>Якість понад усе</strong>
+                    <span>Ми самі живемо принципами QA: кожен матеріал перевіряється і постійно вдосконалюється.</span>
+                </div>
+            </li>
+            <li>
+                <span class="v-icon">💡</span>
+                <div class="v-text">
+                    <strong>Доступність знань</strong>
+                    <span>Базові матеріали платформи відкриті та безкоштовні для всіх охочих.</span>
+                </div>
+            </li>
+            <li>
+                <span class="v-icon">🔄</span>
+                <div class="v-text">
+                    <strong>Постійний розвиток</strong>
+                    <span>Галузь змінюється — ми оновлюємо контент і додаємо нові теми регулярно.</span>
+                </div>
+            </li>
+            <li>
+                <span class="v-icon">🌍</span>
+                <div class="v-text">
+                    <strong>Українська мова</strong>
+                    <span>Весь контент українською, щоб навчання було рідним і зрозумілим.</span>
+                </div>
+            </li>
+        </ul>
+    </section>
+</div>
+
+<footer>
+    <p>© 2026 QA Platform</p>
+    <p>📞 (093) 797-94-86</p>
+    <p>📧 kovel@itstep.org</p>
+</footer>
+
+<script>
+    const themeToggle = document.getElementById("themeToggle");
+    if (localStorage.getItem("theme") === "light") {
+        document.body.classList.add("light-theme"); themeToggle.checked = true;
+    }
+    themeToggle.addEventListener("change", () => {
+        if (themeToggle.checked) { document.body.classList.add("light-theme"); localStorage.setItem("theme", "light"); } 
+        else { document.body.classList.remove("light-theme"); localStorage.setItem("theme", "dark"); }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цікаве про QA | Learning Platform</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, system-ui, sans-serif;
+            background-color: #0b1120;
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            padding: 20px 5%;
+            background: #0f172a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1e293b;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo { font-size: 20px; font-weight: bold; color: #00d2ff; }
+
+        nav a {
+            color: #94a3b8;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover, nav a.active { color: #00d2ff; }
+
+        .container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        h1 { font-size: clamp(28px, 5vw, 42px); color: #00d2ff; margin-bottom: 15px; }
+        .subtitle { color: #94a3b8; margin-bottom: 50px; font-size: 18px; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            padding: 35px;
+            border-radius: 20px;
+            text-align: left;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4), 0 0 15px rgba(0, 210, 255, 0.1);
+            border-color: rgba(0, 210, 255, 0.4);
+        }
+
+        .icon { font-size: 45px; margin-bottom: 20px; }
+        h3 { color: #fff; margin-bottom: 12px; font-size: 22px; }
+        p { color: #94a3b8; font-size: 15px; flex-grow: 1; }
+
+        .tag {
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 12px;
+            color: #00d2ff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        footer {
+            margin-top: 80px;
+            padding: 40px;
+            color: #64748b;
+            font-size: 14px;
+            border-top: 1px solid #1e293b;
+            background: #0f172a;
+        }
+
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">QA Learning Platform</div>
+        <nav>
+            <a href="home.html">Головна</a>
+            <a href="courses.html">Курси</a>
+            <a href="theory.html">Теорія</a>
+            <a href="interesting.html">Цікаве</a>
+            <a href="aboutus.html">Про нас</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1>Світ тестування: Цікаве</h1>
+        <p class="subtitle">Добірка фактів, які розширюють кругозір QA-інженера</p>
+
+        <div class="grid">
+            <div class="card">
+                <span class="icon">🪲</span>
+                <h3>Перший "Bug" в історії</h3>
+                <p>У 1947 році Грейс Гоппер витягла справжню міль з реле комп'ютера Mark II. Комаха спричинила збій, і термін "debugging" став офіційним методом лагодження систем.</p>
+                <span class="tag">Історія</span>
+            </div>
+
+            <div class="card">
+                <span class="icon">🏎️</span>
+                <h3>QA та Тюнінг Авто</h3>
+                <p>Регресійне тестування — це як перевірка електроніки після Stage 2 на твоєму Audi. Важливо переконатися, що приріст потужності не "вбив" стабільність роботи системи.</p>
+                <span class="tag">Аналогії</span>
+            </div>
+
+            <div class="card">
+                <span class="icon">🚀</span>
+                <h3>Помилка на $370 млн</h3>
+                <p>Ракета Ariane 5 вибухнула через некоректну конвертацію 64-бітного числа. QA — це не просто пошук багів, це запобігання катастрофам та втраті мільйонів.</p>
+                <span class="tag">Критичні баги</span>
+            </div>
+
+            <div class="card">
+                <span class="icon">🔍</span>
+                <h3>Принцип Парето</h3>
+                <p>Близько 80% усіх дефектів зазвичай приховані у 20% модулів коду. Досвідчений тестувальник знає: якщо в одному місці "сиплеться" — там треба копати найглибше.</p>
+                <span class="tag">Методологія</span>
+            </div>
+
+            <div class="card">
+                <span class="icon">📱</span>
+                <h3>Хаос фрагментації</h3>
+                <p>Сьогодні існує понад 24 000 унікальних моделей Android-пристроїв. QA має знати, як забезпечити стабільну роботу додатку на кожному з них.</p>
+                <span class="tag">Mobile QA</span>
+            </div>
+
+            <div class="card">
+                <span class="icon">🚦</span>
+                <h3>Мова серверів</h3>
+                <p>Статус-коди HTTP — це база. 200 (OK), 403 (Заборонено), 404 (Не знайдено), 500 (Помилка сервера). Вміння читати ці коди — половина успіху в API тестуванні.</p>
+                <span class="tag">API Testing</span>
+            </div>
+
+            <div class="card">
+                <span class="icon">🐜</span>
+                <h3>Парадокс пестициду</h3>
+                <p>Якщо використовувати одні й ті самі тести занадто довго, баги "звикають" і перестають з'являтися. Тестові сценарії мають постійно оновлюватись.</p>
+                <span class="tag">Тест-дизайн</span>
+            </div>
+
+            <div class="card">
+                <span class="icon">💻</span>
+                <h3>"Працює на моєму ПК"</h3>
+                <p>Найстрашніша фраза розробника. Робота QA — довести, що продукт має працювати всюди, а не лише в ідеальних умовах локального середовища.</p>
+                <span class="tag">QA Mindset</span>
+            </div>
+
+            <div class="card">
+                <span class="icon">🏴‍☠️</span>
+                <h3>Етичний хакінг</h3>
+                <p>Часто межа між QA та Cybersecurity дуже тонка. Тестування на проникнення (Penetration Testing) — це теж частина забезпечення якості продукту.</p>
+                <span class="tag">Security</span>
+            </div>
+        </div>
+
+        <footer>
+            © 2026 QA Platform | Студент IT Step Academy: Marian | Львів @itstep.org
+        </footer>
+    </div>
+
+</body>
+</html>

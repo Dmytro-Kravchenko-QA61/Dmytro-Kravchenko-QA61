@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Реєстрація</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #0F1729;
+    color: #E8F1F5;
+}
+
+header {
+            background: linear-gradient(135deg, #1F3A70 0%, #2A5AA0 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.1);
+        }
+header h1 {
+            margin: 0;
+            color: #fff;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+
+nav {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #E8F1F5;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #FF006E;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #00D4FF;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+.container {
+    max-width: 500px;
+    margin: 50px auto;
+    background: linear-gradient(135deg, #1F3A70 0%, #2A1F5A 100%);
+    padding: 2rem;
+    border-radius: 12px;
+    border: 2px solid #7209B7;
+}
+
+h2 {
+    text-align: center;
+    color: #00D4FF;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+input {
+    padding: 12px;
+    border-radius: 6px;
+    border: none;
+}
+
+.error {
+    color: #ff4d6d;
+    font-size: 0.9rem;
+    display: none;
+}
+
+
+.password-wrapper {
+    position: relative;
+}
+
+.toggle-pass {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    cursor: pointer;
+}
+
+
+button {
+    margin-top: 10px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #2A5AA0 0%, #7209B7 100%);
+    color: white;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+.loader {
+    display: none;
+    text-align: center;
+    margin-top: 10px;
+}
+
+
+.success {
+    display: none;
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #00c853;
+    border-radius: 6px;
+    text-align: center;
+}
+
+footer {
+    margin-top: 60px;
+    padding: 20px;
+    text-align: center;
+    background-color: #0a1f44;
+}
+
+body.light-theme {
+    background: linear-gradient(180deg, #f4f8ff 0%, #eaf3ff 100%);
+    color: #1b2a41;
+}
+
+body.light-theme header {
+    background: linear-gradient(135deg, #dbe8ff 0%, #cfe0ff 100%);
+}
+
+body.light-theme .container {
+    background: #ffffff;
+    color: #1b2a41;
+}
+
+body.light-theme input {
+    background: #f0f4ff;
+}
+
+body.light-theme footer {
+    background: #dbe8ff;
+    color: #1b2a41;
+}
+.theme-switch-wrapper {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.theme-label {
+    font-size: 1.1rem;
+}
+
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 58px;
+    height: 32px;
+}
+
+.theme-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 34px;
+    transition: 0.4s;
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    height: 24px;
+    width: 24px;
+    left: 4px;
+    top: 4px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.4s;
+}
+
+.theme-switch input:checked + .slider::before {
+    transform: translateX(24px);
+}
+
+body.light-theme header h1 {
+    color: #1b2a41;
+}
+
+body.light-theme nav a {
+    color: #1b2a41;
+}
+
+body.light-theme nav a:hover {
+    color: #0077cc;
+}
+
+
+.icon {
+    width: 22px;
+    height: 22px;
+    transition: 0.3s ease;
+}
+
+.icon.moon {
+    fill: #8b5cf6;
+    stroke: #8b5cf6;
+    stroke-width: 1.5;
+}
+
+.icon.sun {
+    fill: #00d4ff;
+    stroke: #00d4ff;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+}
+
+.icon:hover {
+    transform: scale(1.15);
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.hero h2 {
+    font-size: 2.2rem;
+    color: #00D4FF;
+}
+
+.hero p {
+    color: #B0BEC5;
+}
+
+.section-card {
+    background: linear-gradient(135deg, #1F3A70 0%, #2A1F5A 100%);
+    border: 2px solid #7209B7;
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.section-card h3 {
+    color: #00D4FF;
+}
+
+.section-card p,
+.section-card li {
+    color: #D6E2EA;
+}
+
+body.light-theme .section-card {
+    background: #ffffff;
+    border: 2px solid #b9d6ff;
+}
+
+body.light-theme .section-card h3 {
+    color: #0077cc;
+}
+
+body.light-theme .section-card p,
+body.light-theme .section-card li {
+    color: #4a5d7a;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <header>
+        <h1>QA Learning Platform</h1>
+        <nav>
+            <a href="home.html">Головна</a>
+            <a href="courses.html">Курси</a>
+            <a href="theory.html">Теорія</a>
+            <a href="interesting.html">Цікаве</a>
+            <a href="aboutus.html">Про нас</a>
+        </nav>
+
+        <div class="theme-switch-wrapper">
+            <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"></path>
+            </svg>
+    
+            <label class="theme-switch">
+                <input type="checkbox" id="themeToggle">
+                <span class="slider"></span>
+            </label>
+    
+            <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="4"></line>
+                <line x1="12" y1="20" x2="12" y2="23"></line>
+                <line x1="4.2" y1="4.2" x2="6.4" y2="6.4"></line>
+                <line x1="17.6" y1="17.6" x2="19.8" y2="19.8"></line>
+                <line x1="1" y1="12" x2="4" y2="12"></line>
+                <line x1="20" y1="12" x2="23" y2="12"></line>
+                <line x1="4.2" y1="19.8" x2="6.4" y2="17.6"></line>
+                <line x1="17.6" y1="6.4" x2="19.8" y2="4.2"></line>
+            </svg>
+        </div>
+
+    </header>
+</header>
+
+<div class="container">
+
+    <section class="hero">
+        <h2>Основи QA та тестування</h2>
+        <p>Дізнайся, як працює тестування програмного забезпечення та чому воно є ключовим у розробці продуктів.</p>
+    </section>
+
+    <section class="section-card">
+        <h3>Що таке QA?</h3>
+        <p>
+            <strong>QA (Quality Assurance)</strong> — це процес забезпечення якості програмного забезпечення.
+            Його мета — запобігти помилкам ще до того, як продукт потрапить до користувача.
+        </p>
+        <p>
+            QA включає:
+        </p>
+        <ul>
+            <li>планування тестування</li>
+            <li>написання тест-кейсів</li>
+            <li>виконання тестів</li>
+            <li>аналіз результатів</li>
+        </ul>
+    </section>
+
+    <section class="section-card">
+        <h3>Чому тестування важливе?</h3>
+        <ul>
+            <li>Зменшує кількість помилок у продукті</li>
+            <li>Покращує досвід користувача</li>
+            <li>Захищає бізнес від фінансових втрат</li>
+            <li>Підвищує довіру до продукту</li>
+        </ul>
+    </section>
+
+    <section class="section-card">
+        <h3>Основні види тестування</h3>
+        <ul>
+            <li><strong>Функціональне</strong> — перевірка логіки роботи</li>
+            <li><strong>UI тестування</strong> — перевірка інтерфейсу</li>
+            <li><strong>Регресійне</strong> — чи не зламалось старе після змін</li>
+            <li><strong>Навантажувальне</strong> — як система працює під навантаженням</li>
+        </ul>
+    </section>
+
+    <section class="section-card">
+        <h3>💡 Порада для початківця</h3>
+        <p>
+            Не намагайся запам’ятати все одразу. Краще:
+        </p>
+        <ul>
+            <li>практикуйся на реальних сайтах</li>
+            <li>пиши прості тест-кейси</li>
+            <li>вчися знаходити помилки у звичайних додатках</li>
+        </ul>
+    </section>
+
+</div>
+
+<footer>
+        <p>© 2026 QA Platform</p>
+        <p>📞 (093) 797-94-86</p>
+        <p>📧kovel@itstep.org</p>
+</footer>
+
+
+</body>
+</html>
