@@ -16,7 +16,7 @@
 
 This report summarizes the results of manual functional, UI/UX, and HTML/CSS structural testing performed on the **QA Learning Web Platform** static web build. A total of **85 test cases** and a **25-point smoke checklist** were executed across 7 core modules and sub-modules.
 
-* 🧪 **Overall Test Suite Pass Rate:** `96.5%` (82 Passed / 3 Failed; exact: `96.47%`)
+* 🧪 **Overall Test Suite Pass Rate:** `96.5%` (82 Passed / 3 Failed)
 
 * ✅ **Smoke Checklist Pass Rate:** `88.0%` (22 Passed / 3 Failed)
 
@@ -24,14 +24,14 @@ This report summarizes the results of manual functional, UI/UX, and HTML/CSS str
 
 * 🛑 **Release Quality Gate Verdict:** ⛔ **REJECTED (Release Blocked / NO-GO)**
 
-The build **does not meet** the exit criteria due to an open Critical navigation defect (`BUG-02`), a Smoke Checklist pass rate below `100.0%`, and an overall test suite pass rate below the `98.00%` threshold.
+The build **does not meet** the exit criteria due to an open Critical navigation defect (`BUG-02`), a Smoke Checklist pass rate below `100.0%`, and an overall test suite pass rate below the `98.0%` threshold.
 
 ## 2. 📊 Test Execution Metrics & Quality Gate
 
 | Metric / Criterion | Target Threshold | Actual Result | Status | 
 | ----- | ----- | ----- | ----- | 
 | **Total Test Cases Executed** | 85 (`T274`–`T358`) | 85 | ✅ Met | 
-| **Test Suite Pass Rate** | $\ge 98.00\%$ | **96.5%** (82/85) | ❌ Not Met | 
+| **Test Suite Pass Rate** | $\ge 98.0\%$ | **96.5%** (82/85) | ❌ Not Met | 
 | **Smoke Checklist Execution** | $100.0\%$ (25/25) | **88.0%** (22/25) | ❌ Not Met | 
 | **Open Blocker / Critical Defects** | `0` | **1** (`BUG-02`) | ❌ Not Met | 
 | **Open Medium / Low Defects** | $\le 2$ (non-blocking) | **2** (`BUG-01`, `BUG-03`) | ✅ Met | 
@@ -57,7 +57,7 @@ The build **does not meet** the exit criteria due to an open Critical navigation
 | Defect ID | Severity | Priority | Status | Module / File | Summary | 
 | ----- | ----- | ----- | ----- | ----- | ----- | 
 | **BUG-01** | Medium | Medium | Open | `theory.html` | Light/Dark theme switcher is non-functional due to missing JS event listener script | 
-| **BUG-02** | **Critical** | **High** | Open | `courses.html` / `bugs.html` | Broken navigation & enrollment links pointing to missing HTML target files | 
+| **BUG-02** | **Critical** | **High** | Open | `courses.html` / `bugs.html` | Broken navigation & enrollment links pointing to missing HTML target files (`index.html` instead of `home.html`) | 
 | **BUG-03** | Low | Low | Open | `aboutus.html` | Team member portrait card displays an external placeholder image instead of a local asset | 
 
 ## 4. 📑 Detailed Defect Log
@@ -70,7 +70,7 @@ The build **does not meet** the exit criteria due to an open Critical navigation
 
 * **Status:** Open
 
-* **Environment:** Desktop Chrome / Edge / Firefox (HTML/CSS/JS local build)
+* **Environment:** Desktop Chrome / Edge / Firefox (HTML/CSS/JS local build, Windows 10/11 & Linux)
 
 * **Preconditions:** User has opened `theory.html`.
 
@@ -94,7 +94,7 @@ The build **does not meet** the exit criteria due to an open Critical navigation
 
 * **Status:** Open
 
-* **Environment:** Desktop Chrome / Edge / Firefox (HTML/CSS/JS local build)
+* **Environment:** Desktop Chrome / Edge / Firefox (HTML/CSS/JS local build, Windows 10/11 & Linux)
 
 * **Preconditions:** User is browsing the QA Learning Web Platform.
 
@@ -158,7 +158,7 @@ It is recommended to **block release** until:
 
 2. `BUG-01` (Medium) is resolved by adding the theme toggle JavaScript to `theory.html`.
 
-3. A **Retesting & Smoke Regression** cycle confirms a `100.0%` Smoke pass rate and $\ge 98.00\%$ overall test suite pass rate.
+3. A **Retesting & Smoke Regression** cycle confirms a `100.0%` Smoke pass rate and $\ge 98.0\%$ overall test suite pass rate.
 
 ---
 
