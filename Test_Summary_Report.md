@@ -74,7 +74,7 @@ This testing cycle validated UI/UX architecture, client-server data exchange, re
 * 🎯 **Expected Result:** Cards render with consistent internal padding and margins without overlapping borders.
 * 💥 **Actual Result:** Text nodes inside `.value-desc` overflow container boundaries, overlapping adjacent card borders and violating WCAG spacing criteria.
 * 🛠️ **Engineering Action:** Frontend team assigned to adjust CSS Flexbox wrapping (`flex-wrap: wrap`) and card margins.
-* 🤝 PM Triage & Workaround: Officially triaged and approved by PM for conditional tracking (<= 1 High Severity open with documented workaround). Users can still read corporate values content and navigate via the primary header menu while the CSS layout fix is in progress.
+* 🤝 **PM Triage & Workaround:** Officially triaged and approved by PM for conditional tracking (<= 1 High Severity open with documented workaround). Users can still read corporate values content and navigate via the primary header menu while the CSS layout fix is in progress.
 
 ### 🏷️ Defect ID: BUG-02 (T297 / CHK-10)
 * 📝 **Summary:** Dynamic Course Search Query Parsing Failure (HTTP 400 Bad Request)
