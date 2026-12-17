@@ -54,9 +54,9 @@ This testing cycle was focused on 85 manual test scenarios (IDs T274 – T358) c
 *   **Test Suite Pass Rate:** 82 Passed / 3 Failed (96.5%, exact: 96.47%) — **Defects Found:** 3 Open (1 Critical, 1 Medium, 1 Low)
 *   **Smoke Checklist Execution:** 22/25 Passed (88.0% availability)
 *   🛑 **Release Quality Gate Verdict:** ⛔ **REJECTED** (Release Blocked — criteria not met):
-    1. **Blocker / Critical Defects:** 1 Open Critical defect (e.g., broken navigation / missing `деталі.html` & `заявка.html` in `courses.html` or broken `index.html` link in `bugs.html`; threshold = exactly 0).
-    2. **Overall Test Suite Pass Rate:** 96.5% achieved (threshold >= 98.00%).
-    3. **Smoke Checklist Execution:** 88.0% achieved (threshold = 100.0% P0 critical paths).
+1. **Blocker / Critical Defects:** 1 Open Critical defect (e.g., broken navigation / missing `деталі.html` & `заявка.html` in `courses.html` or broken `index.html` link in `bugs.html`; threshold = exactly 0).
+2. **Overall Test Suite Pass Rate:** 96.5% achieved (threshold >= 98.00%).
+3. **Smoke Checklist Execution:** 88.0% achieved (threshold = 100.0% P0 critical paths).
 *   **Deferred Scope:** Remaining pages (`home.html`, `testcases.html`, `interesting.html`) are scheduled for subsequent regression and end-to-end testing cycles.
      
 #### 📂 Project 1 Deliverables & Artifacts (Documentation & Test Suite Files)
