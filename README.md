@@ -30,11 +30,11 @@ This project contains comprehensive functional, integration, and UI architecture
 The educational platform consists of 8 interconnected web pages:
 *   🏠 **Home Page (`home.html`):** The primary landing interface featuring core value propositions and platform stats.
 *   📑 **About Us Page (`aboutus.html`):** Dedicated institutional page detailing the platform's mission statement and the mentor board directory.
-*   🔍 **Courses Catalog (`courses.html`):** Data-driven module incorporating multi-attribute search and database-linked category filters.
-*   🐛 **Bug Tracker Module (`bugs.html`):** Interactive workspace featuring a Kanban board and backend-integrated bug reporting form fields.
+*   🔍 **Courses Catalog (`courses.html`):** Online course catalog detailing the QA program curriculum, group vs. personal formats, pricing, and enrollment triggers.
+*   🐛 **Bug Tracker Module (`bugs.html`):** Educational guide covering bug types, bug report anatomy, a sample defect table, best practices, and a feedback poll.
 *   👤 **User Registration (`register.html`):** Data input interface covering account creation and password rules validation.
-*   📊 **Test Cases Hub (`testcases.html`):** Structured repository interface rendering verification tables.
-*   🎓 **Theory & Media Module (`theory.html`):** Knowledge base containing technical handbooks and corporate assets.
+*   📊 **Test Cases Hub (`testcases.html`):** Guide to test cases and checklists featuring good vs. bad examples, comparison grid, an interactive test-case generator, and a mini-task.
+*   🎓 **Theory & Media Module (`theory.html`):** Foundational QA theory page covering core concepts, testing importance, main testing types, and beginner tips.
 *   📖 **Interesting Read (`interesting.html`):** Curated directory of articles and career guides.
 
 #### 🧪 Scope & Modules Tested (85 Test Cases)
