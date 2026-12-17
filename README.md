@@ -17,7 +17,7 @@ Welcome to my QA Portfolio! I am a detail-oriented Junior Quality Assurance Engi
 *   🔄 **SDLC/STLC:** Agile Frameworks (Scrum, Kanban), Waterfall, Bug Life Cycle.
 *   🛠️ **Tools & Technologies:** Jira, TestRail, Git/GitHub, Unix Terminal, VS Code, SQL, Chrome DevTools, Android Studio (Logcat), ADB, HTML/CSS, Google Docs/Sheets.
 *   🌐 **Web Understanding:** Client-Server Architecture, API, Relational Databases.
-*   💻 **Operating Systems:** Windows, Linux, Android.
+*   💻 **Operating Systems:** Windows 10/11, Linux, Android.
 
 ## 📁 Portfolio Projects & Artifacts
 
@@ -51,12 +51,12 @@ This testing cycle was focused on 85 manual test scenarios (IDs T274 – T358) c
 
 #### 📊 Execution Metrics & Quality Gate
 *   **Total Test Cases Executed:** 85 (IDs T274 – T358 across 7 modules)
-*   **Test Suite Pass Rate:** 82 Passed / 3 Failed (96.5%, exact: 96.47%) — **Defects Found:** 3 Open (1 Critical, 1 Medium, 1 Low)
-*   **Smoke Checklist Execution:** 22/25 Passed (88.0% availability)
+*   **Test Suite Pass Rate:** 82 Passed / 3 Failed (`96.5%`) — **Defects Found:** 3 Open (1 Critical, 1 Medium, 1 Low)
+*   **Smoke Checklist Execution:** 22/25 Passed (`88.0%` availability)
 *   🛑 **Release Quality Gate Verdict:** ⛔ **REJECTED** (Release Blocked — criteria not met):
-1.  **Blocker / Critical Defects:** 1 Open Critical defect (`BUG-02`: broken internal navigation and enrollment links across `courses.html` and `bugs.html` pointing to missing HTML target files; threshold = exactly 0).
-2.  **Overall Test Suite Pass Rate:** 96.5% achieved (threshold >= 98.00%).
-3.  **Smoke Checklist Execution:** 88.0% achieved (threshold = 100.0% P0 critical paths).
+1.  **Blocker / Critical Defects:** 1 Open Critical defect (`BUG-02`: broken internal navigation and enrollment links across `courses.html` and `bugs.html` pointing to missing HTML target files, including `index.html` instead of `home.html`; threshold = `0`).
+2.  **Overall Test Suite Pass Rate:** `96.5%` achieved (threshold $\ge 98.0\%$).
+3.  **Smoke Checklist Execution:** `88.0%` achieved (threshold = `100.0%` P0 critical paths).
 *   **Deferred Scope:** Remaining pages (`home.html`, `testcases.html`, `interesting.html`) are scheduled for subsequent regression and end-to-end testing cycles.
      
 #### 📂 Project 1 Deliverables & Artifacts (Documentation & Test Suite Files)
