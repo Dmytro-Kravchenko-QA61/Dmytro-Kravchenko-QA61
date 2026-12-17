@@ -22,40 +22,42 @@ Welcome to my QA Portfolio! I am a detail-oriented Junior Quality Assurance Engi
 ## 📁 Portfolio Projects & Artifacts
 
 ### 💻 Project 1: Web Application Testing (QA Learning Web Platform)
-This project contains comprehensive functional, integration, and UI architecture validation for QA Learning Web Platform — a specialized multi-page educational web platform. The system features educational QA content, an interactive test-case constructor, course catalog cards, client-side form validation, and theme switching.
+This project contains comprehensive functional, UI/UX, and HTML/CSS validation for **QA Learning Web Platform** — a multi-page educational web platform. The application provides structured QA learning content, an interactive test-case constructor, course program cards, client-side form validation, and light/dark theme switching.
 
 > 🌐 **Localization Note:** The target web application's user interface and content are fully localized in Ukrainian. However, to demonstrate alignment with global industry standards, all associated QA deliverables, test specifications, and defect logs are maintained strictly in English.
 
 #### 📄 Platform Architecture & Pages Overview
-The educational platform consists of 8 interconnected web pages:
-*   🏠 **Home Page (`home.html`):** The primary landing interface featuring core value propositions and platform stats.
-*   📑 **About Us Page (`aboutus.html`):** Dedicated institutional page detailing the platform's mission statement and the mentor board directory.
-*   🔍 **Courses Catalog (`courses.html`):** Online course catalog detailing the QA program curriculum, group vs. personal formats, pricing, and enrollment triggers.
-*   🐛 **Bug Tracker Module (`bugs.html`):** Educational guide covering bug types, bug report anatomy, a sample defect table, best practices, and a feedback poll.
-*   👤 **User Registration (`register.html`):** Data input interface covering account creation and password rules validation.
-*   📊 **Test Cases Hub (`testcases.html`):** Guide to test cases and checklists featuring good vs. bad examples, comparison grid, an interactive test-case generator, and a mini-task.
-*   🎓 **Theory & Media Module (`theory.html`):** Foundational QA theory page covering core concepts, testing importance, main testing types, and beginner tips.
-*   📖 **Interesting Read (`interesting.html`):** Curated directory of articles and career guides.
+The educational platform consists of 8 interconnected HTML/CSS/JS pages:
+*   🏠 **Home Page (`home.html`):** Primary landing page featuring navigation cards, upcoming events, a random "Tip of the Day" widget, student reviews, and social links.
+*   📑 **About Us Page (`aboutus.html`):** Institutional page detailing the platform's mission grid, key stats, core values, and a 7-member team directory.
+*   🔍 **Courses Catalog (`courses.html`):** Online course catalog detailing the QA program curriculum, Group vs. Personal formats, pricing badges, and enrollment links.
+*   🐛 **Bug Reports Guide (`bugs.html`):** Educational guide covering bug types, bug report anatomy, a sample defect table, best practices, and a feedback poll.
+*   👤 **User Registration (`register.html`):** Client-side registration form with field validation (Name, Surname, Email, Password), password visibility toggle, and simulated submission loader/success state.
+*   📊 **Test Cases Hub (`testcases.html`):** Guide to test cases and checklists featuring good vs. bad examples, a comparison grid, an interactive JS test-case generator, and a mini-task with a revealable answer.
+*   🎓 **Theory Module (`theory.html`):** Foundational QA theory page covering core concepts, importance of testing, main testing types, and beginner tips.
+*   📖 **Interesting Read (`interesting.html`):** A grid of 9 fun facts and QA analogies (history, critical bugs, Pareto principle, HTTP status codes, and mobile fragmentation).
 
 #### 🧪 Scope & Modules Tested (85 Test Cases)
-This testing cycle was focused on 85 manual test scenarios (IDs T274 – T358) covering 7 dedicated functional areas and sub-modules:
-*   📄 **Corporate Overview (`aboutus.html`):** Header elements, company mission statement, and FAQ accordion states (12 Tests: T274 – T285).
-*   📖 **Handbook & Core Theory (`theory.html`):** Handbook downloads, page load speed, and dynamic copyright year handling (3 Tests: T286 – T288).
-*   🔍 **Course Search & Filtration (`courses.html`):** Search bar input validation, filters, sorting, and database integration (17 Tests: T289 – T305).
-*   🛠️ **Bug Tracker & Sandbox (`bugs.html`):** Kanban board mechanics, form field validation, and backend submission triggers (17 Tests: T306 – T322).
-*   👥 **Team & Mentors Directory (`aboutus.html` sub-module):** Mentor profile bio cards and desktop grid alignment (19 Tests: T323 – T341).
-*   💎 **Brand Identity & Media Kit (`theory.html` sub-module):** Asset downloads and rendering guidelines (11 Tests: T342 – T352).
-*   🔐 **User Registration & Database (`register.html` / SQL):** Form field validation, input boundary constraints, client-server data exchange, and relational SQL database integrity (SELECT, INSERT, JOIN, WHERE) (6 Tests: T353 – T358).
+This testing cycle was focused on 85 manual test scenarios (IDs T274 – T358) covering 7 functional areas and sub-modules across the static web build:
+*   📄 **Corporate Overview (`aboutus.html`):** Header elements, navigation, mission grid, platform stats row, core values list, and theme toggle (12 Tests: T274 – T285).
+*   📖 **Core Theory (`theory.html`):** Foundational QA theory content sections, navigation links, page load speed, and static footer copyright notice (3 Tests: T286 – T288).
+*   🔍 **Courses Catalog (`courses.html`):** Course curriculum list, Group vs. Personal course cards, pricing badges, enrollment links, and theme toggle (17 Tests: T289 – T305).
+*   🛠️ **Bug Reports Guide (`bugs.html`):** Bug types overview, bug report fields guide, sample bug report table, study tips, HTML/CSS structure, and feedback radio form (17 Tests: T306 – T322).
+*   👥 **Team Directory (`aboutus.html` sub-module):** Team member profile cards (7 cards), contact links (`mailto`/phone), images, and responsive grid alignment (19 Tests: T323 – T341).
+*   💎 **UI & Theme Consistency (`theory.html` sub-module):** UI styling, Light/Dark theme switcher behavior, card rendering, and responsive header layout (11 Tests: T342 – T352).
+*   🔐 **User Registration (`register.html`):** Client-side form field validation (Name, Surname, Email, Password), input boundary constraints, password visibility toggle, submit loader/success states, and theme toggle (6 Tests: T353 – T358).
+
+> 💡 **Additional Technical Practice (Separate from Static HTML Build):** In parallel with UI/functional testing of the static pages above, I practiced backend-oriented checks including SQL queries (`SELECT`, `INSERT`, `JOIN`, `WHERE`) for data integrity and API request/response validation concepts (status codes, payloads, and boundary inputs).
 
 #### 📊 Execution Metrics & Quality Gate
-* **Total Test Cases Executed:** 85 (IDs T274 – T358 across 7 modules)
-* **Test Suite Pass Rate:** 82 Passed / 3 Failed (96.5%) — Defect reports: BUG-01 (High), BUG-02 (Critical), BUG-03 (Medium)
-* **Smoke Checklist Execution:** 22/25 Passed (88.0% availability)
-* 🛑 **Release Quality Gate Verdict:** ⛔ **REJECTED** (Release Blocked — criteria not met):
-1. **Blocker / Critical Defects:** 1 Open Critical defect (`BUG-02` Search API 400 Bad Request, threshold = exactly 0).
-2. **Overall Test Suite Pass Rate:** 96.5% achieved (threshold >= 98.0%).
-3. **Smoke Checklist Execution:** 88.0% achieved (threshold = 100.0% P0 critical paths).
-* **Deferred Scope:** Remaining pages (`home.html`, `testcases.html`, `interesting.html`) are scheduled for subsequent regression and end-to-end testing cycles.
+*   **Total Test Cases Executed:** 85 (IDs T274 – T358 across 7 modules)
+*   **Test Suite Pass Rate:** 82 Passed / 3 Failed (96.5%, exact: 96.47%) — **Defects Found:** 3 Open (1 Critical, 1 Medium, 1 Low)
+*   **Smoke Checklist Execution:** 22/25 Passed (88.0% availability)
+*   🛑 **Release Quality Gate Verdict:** ⛔ **REJECTED** (Release Blocked — criteria not met):
+    1. **Blocker / Critical Defects:** 1 Open Critical defect (e.g., broken navigation / missing `деталі.html` & `заявка.html` in `courses.html` or broken `index.html` link in `bugs.html`; threshold = exactly 0).
+    2. **Overall Test Suite Pass Rate:** 96.5% achieved (threshold >= 98.00%).
+    3. **Smoke Checklist Execution:** 88.0% achieved (threshold = 100.0% P0 critical paths).
+*   **Deferred Scope:** Remaining pages (`home.html`, `testcases.html`, `interesting.html`) are scheduled for subsequent regression and end-to-end testing cycles.
      
 #### 📂 Project 1 Deliverables & Artifacts (Documentation & Test Suite Files)
 
@@ -70,13 +72,15 @@ This testing cycle was focused on 85 manual test scenarios (IDs T274 – T358) c
 
 Target: Verify build stability, UI controls, interruptions, and performance limits for mobile titles.
 
+*   **Severity Scale Note:** While Project 1 (Web) uses `Critical / High / Medium / Low`, the mobile projects use Jira-style defect severity (`Blocker / Critical / Major / Minor`).
+*   **Test Environments:** Physical devices and/or Android Studio emulators are listed per bug report.
 * 🎮 **Portfolio Folder:** **[PixelCraft Studio Mobile Games Testing Internship Portfolio](PixelCraft-Studio-Games-Testing):** This folder contains my real test artifacts delivered during commercial game verification (Black-box & Grey-box approaches).
 *   **Bug Reports Filed & Severity Breakdown:**
     *   🐛 **17 Defect Reports** — *Shadows of Silence* (2D Action Title, Live on Google Play Store):
-        *   **Critical:** 4 | **Major:** 8 | **Minor:** 5
+        *   **Critical/High:** 4 | **Major/High:** 7 | **Major/Medium:** 1 | **Minor/Low:** 5
         *   *Key Focus:* Store purchase integrity, combat HUD responsiveness, and quest panel event handling.
     *   🐛 **5 Defect Reports** — *Last Signal 2* (3D Indie Title, Active Testing Phase):
-        *   **Blocker:** 1 | **Critical:** 2 | **Major:** 1 | **Minor:** 1
+        *   **Blocker/Highest:** 1 | **Critical/High:** 2 | **Major/High:** 1 | **Minor/Low:** 1
         *   🛑 **Release Verdict:** **BLOCKED / NO-GO** — Deployment halted due to 1 Blocker (level loading crash) and 2 Critical UI navigation traps.
 * **Core Artifacts:** Functional checklists, mobile-specific boundary test cases, interruption testing matrix, and device logs.
 
