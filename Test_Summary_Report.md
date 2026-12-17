@@ -76,11 +76,11 @@ The build **does not meet** the exit criteria due to an open Critical navigation
 
 * **Steps to Reproduce:**
 
-  1. Navigate to `theory.html`.
+1. Navigate to `theory.html`.
 
-  2. Locate the Light/Dark theme toggle switch (`#themeToggle`) in the header.
+2. Locate the Light/Dark theme toggle switch (`#themeToggle`) in the header.
 
-  3. Click the toggle switch to enable Light Theme.
+3. Click the toggle switch to enable Light Theme.
 
 * **Expected Result:** The page switches to Light Theme (`body.light-theme` class is applied) and the preference is saved in `localStorage`.
 
@@ -100,11 +100,11 @@ The build **does not meet** the exit criteria due to an open Critical navigation
 
 * **Steps to Reproduce:**
 
-  1. Open `courses.html`.
+1. Open `courses.html`.
 
-  2. Click the **"Download Detailed Program"** button (points to a missing course details HTML file) or the **"Submit Application"** button (points to a missing enrollment form HTML file).
+2. Click the **"Download Detailed Program"** button (points to a missing course details HTML file) or the **"Submit Application"** button (points to a missing enrollment form HTML file).
 
-  3. Open `bugs.html` and click the **"Home"** link in the top navigation bar (`href="index.html"`).
+3. Open `bugs.html` and click the **"Home"** link in the top navigation bar (`href="index.html"`).
 
 * **Expected Result:**
 
@@ -128,11 +128,11 @@ The build **does not meet** the exit criteria due to an open Critical navigation
 
 * **Steps to Reproduce:**
 
-  1. Scroll down to the **"Our Team"** grid on `aboutus.html`.
+1. Scroll down to the **"Our Team"** grid on `aboutus.html`.
 
-  2. Hover cursor over any team member portrait card.
+2. Hover cursor over any team member portrait card.
 
-  3. Inspect the rendered portrait image and card alignment.
+3. Inspect the rendered portrait image and card alignment.
 
 * **Expected Result:** All team member cards display local high-resolution portraits with consistent hover elevation and alignment.
 
