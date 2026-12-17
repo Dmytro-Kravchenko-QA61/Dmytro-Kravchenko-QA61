@@ -58,7 +58,7 @@ The build **does not meet** the exit criteria due to an open Critical navigation
 | ----- | ----- | ----- | ----- | ----- | ----- | 
 | **BUG-01** | Medium | Medium | Open | `theory.html` | Light/Dark theme switcher is non-functional due to missing JS event listener script | 
 | **BUG-02** | **Critical** | **High** | Open | `courses.html` / `bugs.html` | Broken navigation & enrollment links pointing to missing HTML target files | 
-| **BUG-03** | Low | Low | Open | `aboutus.html` | Team member portrait card displays placeholder image / minor UI alignment mismatch on hover | 
+| **BUG-03** | Low | Low | Open | `aboutus.html` | Team member portrait card displays an external placeholder image instead of a local asset | 
 
 ## 4. 📑 Detailed Defect Log
 
@@ -116,7 +116,7 @@ The build **does not meet** the exit criteria due to an open Critical navigation
 
 ### 🐞 Defect ID: `BUG-03`
 
-* **Summary:** Team member portrait card exhibits a minor visual / asset defect on `aboutus.html`.
+* **Summary:** Team member portrait card uses an external placeholder image instead of a local asset on `aboutus.html`.
 
 * **Severity / Priority:** Low / Low
 
@@ -130,11 +130,9 @@ The build **does not meet** the exit criteria due to an open Critical navigation
 
 1. Scroll down to the **"Our Team"** grid on `aboutus.html`.
 
-2. Hover cursor over any team member portrait card.
+2. Inspect the rendered portrait image on the team member cards.
 
-3. Inspect the rendered portrait image and card alignment.
-
-* **Expected Result:** All team member cards display local high-resolution portraits with consistent hover elevation and alignment.
+* **Expected Result:** All team member cards display local high-resolution portraits with consistent visual quality.
 
 * **Actual Result:** One card relies on an external placeholder image (`via.placeholder.com/150`) instead of a local asset, causing inconsistent visual quality across the grid.
 
@@ -148,7 +146,7 @@ During static verification, the following minor code-level issues were also note
 
 * **`register.html` & `theory.html`:** Nested `<header><header>` tags; `theory.html` retains the wrong `<title>` copied from `register.html`.
 
-* **`interesting.html`:** Missing Light/Dark theme toggle and inconsistent footer contact email compared to `kovel@itstep.org`.
+* **`interesting.html`:** Missing Light/Dark theme toggle and inconsistent footer contact email (uses another email instead of kovel@itstep.org)
 
 ## 6. 🛑 Exit Criteria & Final Recommendation
 
