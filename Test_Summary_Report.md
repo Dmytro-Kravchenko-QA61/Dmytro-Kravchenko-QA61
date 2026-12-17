@@ -146,7 +146,7 @@ During static verification, the following minor code-level issues were also note
 
 * **`register.html` & `theory.html`:** Nested `<header><header>` tags; `theory.html` retains the wrong `<title>` copied from `register.html`.
 
-* **`interesting.html`:** Missing Light/Dark theme toggle and inconsistent footer contact email (uses another email instead of kovel@itstep.org)
+* **`interesting.html`:** Missing Light/Dark theme toggle and inconsistent footer contact email (uses another email instead of `kovel@itstep.org`).
 
 ## 6. 🛑 Exit Criteria & Final Recommendation
 
