@@ -5,8 +5,8 @@ Welcome to my QA Portfolio! I am a detail-oriented Junior Quality Assurance Engi
 
 ## 🚀 About Me
 *   🎓 **Education:** Graduated from IT STEP Academy with an International Diploma in Manual Software Testing & Systems Administration.
-*   ⚡ **Technical Excellence:** Achieved a 97% score on the Cisco international final exam (Cisco IT Essentials).
-*   🕹️ **GameDev Experience:** Participated in testing real-world mobile game projects developed by PixelCraft Studio:
+*   ⚡ **Technical Excellence:** Achieved a 97% score on the international final exam (Cisco IT Essentials).
+*   🕹️ **GameDev Experience:** Participated in testing real-world mobile game projects developed by PixelCraft Studio during a QA internship:
     *   *Shadows of Silence* (2D, live on Google Play Store).
     *   *Last Signal 2* (3D indie game, currently in active testing).
 
@@ -16,7 +16,7 @@ Welcome to my QA Portfolio! I am a detail-oriented Junior Quality Assurance Engi
 *   📑 **Test Documentation:** Requirements Analysis, Test Plans, Decomposition, Test Cases, Checklists, Bug Reports, Test Design Techniques.
 *   🔄 **SDLC/STLC:** Agile Frameworks (Scrum, Kanban), Waterfall, Bug Life Cycle.
 *   🛠️ **Tools & Technologies:** Jira, TestRail, Git/GitHub, Unix Terminal, VS Code, SQL, Chrome DevTools, Android Studio (Logcat), ADB, HTML/CSS, Google Docs/Sheets.
-*   🌐 **Web Understanding:** Client-Server Architecture, API, Relational Databases.
+*   🌐 **Web Fundamentals:** Client-Server Architecture, API, Relational Databases.
 *   💻 **Operating Systems:** Windows 10/11, Linux, Android.
 
 ## 📁 Portfolio Projects & Artifacts
@@ -51,10 +51,10 @@ This testing cycle was focused on 85 manual test scenarios (IDs T274 – T358) c
 
 #### 📊 Execution Metrics & Quality Gate
 *   **Total Test Cases Executed:** 85 (IDs T274 – T358 across 7 modules)
-*   **Test Suite Pass Rate:** 82 Passed / 3 Failed (`96.5%`) — **Defects Found:** 3 Open (1 Critical, 1 Medium, 1 Low)
-*   **Smoke Checklist Execution:** 22/25 Passed (`88.0%` availability)
+*   **Test Suite Pass Rate:** 82 Passed / 3 Failed (`96.5%`) — **Defects Found:** 3 Open (1 Critical, 1 Medium, 1 Low) — **Failed Test Cases:** `T295` (`BUG-02`), `T330` (`BUG-03`), `T345` (`BUG-01`)
+*   **Smoke Checklist Execution:** 22/25 Passed (`88.0%` availability) — **Failed Checks:** `CHK-10` (`BUG-02`), `CHK-20` (`BUG-03`), `CHK-22` (`BUG-01`)
 *   🛑 **Release Quality Gate Verdict:** ⛔ **REJECTED** (Release Blocked — criteria not met):
-1.  **Blocker / Critical Defects:** 1 Open Critical defect (`BUG-02`: broken internal navigation and enrollment links across `courses.html` and `bugs.html` pointing to missing HTML target files, including `index.html` instead of `home.html`; threshold = `0`).
+1.  **Blocker / Critical Defects:** 1 Open Critical defect (`BUG-02`, failed `T295` / `CHK-10`: broken internal navigation and enrollment links across `courses.html` and `bugs.html` pointing to missing HTML files (404), including `index.html` instead of `home.html`; threshold = `0`).
 2.  **Overall Test Suite Pass Rate:** `96.5%` achieved (threshold $\ge 98.0\%$).
 3.  **Smoke Checklist Execution:** `88.0%` achieved (threshold = `100.0%` P0 critical paths).
 *   **Deferred Scope:** Remaining pages (`home.html`, `testcases.html`, `interesting.html`) are scheduled for subsequent regression and end-to-end testing cycles.
