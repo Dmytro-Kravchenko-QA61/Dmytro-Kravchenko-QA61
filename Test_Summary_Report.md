@@ -2,7 +2,7 @@
 
 **Document ID:** `TSR-QALEARN-2026-V1.2` (supersedes V1.1)
 
-**Linked Test Plan:** `TP-QALEARN-2026-V2.2` ([`Web_Application_Test_Plan.docx`](Web_Application_Test_Plan.docx))
+**Linked Test Plan:** `TP-QALEARN-2026-V2.2` [Read Full Test Plan](Web_Application_Test_Plan)
 
 **Project:** QA Learning Web Platform (Static Multi-Page Web Build)
 
