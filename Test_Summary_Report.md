@@ -29,7 +29,7 @@ The build **does not meet** the exit criteria due to an open Critical navigation
 ## 2. 📊 Test Execution Metrics & Quality Gate
 
 | Metric / Criterion | Target Threshold | Actual Result | Status | 
-| ----- | ----- | ----- | ----- | 
+| :--- | :--- | :--- | :--- | 
 | **Total Test Cases Executed** | 85 (`T274`–`T358`) | 85 | ✅ Met | 
 | **Test Suite Pass Rate** | $\ge 98.0\%$ | **96.5%** (82/85) | ❌ Not Met | 
 | **Smoke Checklist Execution** | $100.0\%$ (25/25) | **88.0%** (22/25) | ❌ Not Met | 
@@ -38,8 +38,8 @@ The build **does not meet** the exit criteria due to an open Critical navigation
 
 ### 🧪 Scope Coverage Breakdown (7 Modules)
 
-| \# | Module / Sub-Module | File | Test Case IDs | Total | 
-| ----- | ----- | ----- | ----- | ----- | 
+| # | Module / Sub-Module | File | Test Case IDs | Total | 
+| :--- | :--- | :--- | :--- | :--- | 
 | 1 | 📄 Corporate Overview | `aboutus.html` | `T274` – `T285` | 12 | 
 | 2 | 📖 Core Theory | `theory.html` | `T286` – `T288` | 3 | 
 | 3 | 🔍 Courses Catalog | `courses.html` | `T289` – `T305` | 17 | 
@@ -54,110 +54,76 @@ The build **does not meet** the exit criteria due to an open Critical navigation
 
 ## 3. 🐛 Defect Summary Table
 
-| Defect ID | Severity | Priority | Status | Module / File | Summary | 
-| ----- | ----- | ----- | ----- | ----- | ----- | 
-| **BUG-01** | Medium | Medium | Open | `theory.html` | Light/Dark theme switcher is non-functional due to missing JS event listener script | 
-| **BUG-02** | **Critical** | **High** | Open | `courses.html` / `bugs.html` | Broken navigation & enrollment links pointing to missing HTML target files (`index.html` instead of `home.html`) | 
-| **BUG-03** | Low | Low | Open | `aboutus.html` | Team member portrait card displays an external placeholder image instead of a local asset | 
+| Defect ID | Severity | Priority | Status | Module / File | Related Test / Check | Summary | 
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | 
+| **BUG-01** | Medium | Medium | Open | `theory.html` | `T345` / `CHK-22` | Light/Dark theme switcher is non-functional due to missing JS event listener script | 
+| **BUG-02** | **Critical** | **High** | Open | `courses.html` / `bugs.html` | `T295` / `CHK-10` | Broken navigation & enrollment links pointing to missing HTML files (404) | 
+| **BUG-03** | Low | Low | Open | `aboutus.html` | `T330` / `CHK-20` | Team member portrait card displays an external placeholder image instead of a local asset | 
 
 ## 4. 📑 Detailed Defect Log
 
 ### 🐞 Defect ID: `BUG-01`
 
 * **Summary:** Light/Dark theme toggle switch on `theory.html` does not change the page theme.
-
 * **Severity / Priority:** Medium / Medium
-
 * **Status:** Open
-
-* **Environment:** Desktop Chrome / Edge / Firefox (HTML/CSS/JS local build, Windows 10/11 & Linux)
-
+* **Related Test Case(s) / Checklist Item:** `T345` / `CHK-22`
+* **Environment:** Desktop Chrome / Edge / Firefox (HTML/CSS/JS local build)
 * **Preconditions:** User has opened `theory.html`.
-
 * **Steps to Reproduce:**
-
-1. Navigate to `theory.html`.
-
-2. Locate the Light/Dark theme toggle switch (`#themeToggle`) in the header.
-
-3. Click the toggle switch to enable Light Theme.
-
+  1. Navigate to `theory.html`.
+  2. Locate the Light/Dark theme toggle switch (`#themeToggle`) in the header.
+  3. Click the toggle switch to enable Light Theme.
 * **Expected Result:** The page switches to Light Theme (`body.light-theme` class is applied) and the preference is saved in `localStorage`.
-
 * **Actual Result:** The slider moves visually, but the page theme does not change because the required `<script>` block for `#themeToggle` is missing from `theory.html`.
 
 ### 🐞 Defect ID: `BUG-02`
 
 * **Summary:** Broken internal navigation and enrollment links lead to `404 File Not Found` errors.
-
 * **Severity / Priority:** **Critical** / **High**
-
 * **Status:** Open
-
-* **Environment:** Desktop Chrome / Edge / Firefox (HTML/CSS/JS local build, Windows 10/11 & Linux)
-
+* **Related Test Case(s) / Checklist Item:** `T295` / `CHK-10`
+* **Environment:** Desktop Chrome / Edge / Firefox (HTML/CSS/JS local build)
 * **Preconditions:** User is browsing the QA Learning Web Platform.
-
 * **Steps to Reproduce:**
-
-1. Open `courses.html`.
-
-2. Click the **"Download Detailed Program"** button (points to a missing course details HTML file) or the **"Submit Application"** button (points to a missing enrollment form HTML file).
-
-3. Open `bugs.html` and click the **"Home"** link in the top navigation bar (`href="index.html"`).
-
+  1. Open `courses.html`.
+  2. Click the **"Download Detailed Program"** button (points to a missing course details HTML file) or the **"Submit Application"** button (points to a missing enrollment form HTML file).
+  3. Open `bugs.html` and click the **"Home"** link in the top navigation bar (`href="index.html"`).
 * **Expected Result:**
-
   * Course detail and enrollment buttons navigate to valid existing pages.
-
   * The **"Home"** navigation link on `bugs.html` navigates to `home.html` (consistent with all other pages).
-
 * **Actual Result:** All three links point to missing files in the repository, resulting in `404 / File not found` errors and blocking core user flows.
 
 ### 🐞 Defect ID: `BUG-03`
 
 * **Summary:** Team member portrait card uses an external placeholder image instead of a local asset on `aboutus.html`.
-
 * **Severity / Priority:** Low / Low
-
 * **Status:** Open
-
-* **Environment:** Desktop Chrome (1920x1080)
-
+* **Related Test Case(s) / Checklist Item:** `T330` / `CHK-20`
+* **Environment:** Desktop Chrome / Edge / Firefox (HTML/CSS/JS local build)
 * **Preconditions:** User has opened `aboutus.html` and scrolled to the **"Our Team"** section.
-
 * **Steps to Reproduce:**
-
-1. Scroll down to the **"Our Team"** grid on `aboutus.html`.
-
-2. Inspect the rendered portrait image on the team member cards.
-
+  1. Scroll down to the **"Our Team"** grid on `aboutus.html`.
+  2. Inspect the rendered portrait image on the team member cards.
 * **Expected Result:** All team member cards display local high-resolution portraits with consistent visual quality.
-
 * **Actual Result:** One card relies on an external placeholder image (`via.placeholder.com/150`) instead of a local asset, causing inconsistent visual quality across the grid.
 
 ## 5. 🛠️ Additional Observations (HTML/CSS Code Hygiene)
 
-During static verification, the following minor code-level issues were also noted for future refactoring:
+> **Note:** The items below were **observed during static code review (outside the executed test cases `T274`–`T358`)** and are logged for future code hygiene refactoring. No executed test case validating HTML `<title>` tags was marked as `Passed`.
 
 * **`bugs.html`:** Missing `*` selector before `{ box-sizing: border-box; }` in `<style>`, `<title>` typo (`Bag | QA Platform`), extra closing `</div>`, unclosed `.task-box`, and unused JS functions (`generateTestCase`, `clearForm`, `toggleAnswer`) copied from `testcases.html`.
-
 * **`courses.html`:** Leftover debug border `outline: 2px solid red;` on `footer`, extra closing `</div></header>` and orphan `</a>` tags.
-
 * **`register.html` & `theory.html`:** Nested `<header><header>` tags; `theory.html` retains the wrong `<title>` copied from `register.html`.
-
-* **`interesting.html`:** Missing Light/Dark theme toggle and inconsistent footer contact email (uses another email instead of `kovel@itstep.org`).
+* **`interesting.html` (out-of-scope exploratory note — deferred page):** Missing Light/Dark theme toggle and inconsistent footer contact email (uses another email instead of `kovel@itstep.org`).
 
 ## 6. 🛑 Exit Criteria & Final Recommendation
 
 **Verdict:** ⛔ **REJECTED (NO-GO)**
 
 It is recommended to **block release** until:
-
 1. `BUG-02` (Critical) is fixed by pointing `bugs.html` navigation to `home.html` and adding/linking the missing `courses.html` target pages.
-
 2. `BUG-01` (Medium) is resolved by adding the theme toggle JavaScript to `theory.html`.
-
 3. A **Retesting & Smoke Regression** cycle confirms a `100.0%` Smoke pass rate and $\ge 98.0\%$ overall test suite pass rate.
 
 ---
