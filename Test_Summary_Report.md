@@ -32,7 +32,7 @@ The build **does not meet** the exit criteria due to an open Critical navigation
 | :--- | :--- | :--- | :--- | 
 | **Total Test Cases Executed** | 85 (`T274`–`T358`) | 85 | ✅ Met | 
 | **Test Suite Pass Rate** | $\ge 98.0\%$ | **96.5%** (82/85) | ❌ Not Met | 
-| **Smoke Checklist Execution** | $100.0\%$ (25/25) | **88.0%** (22/25) | ❌ Not Met | 
+| **Smoke Checklist Pass Rate** | $100.0\%$ (25/25) | **88.0%** (22/25) | ❌ Not Met | 
 | **Open Blocker / Critical Defects** | `0` | **1** (`BUG-02`) | ❌ Not Met | 
 | **Open Medium / Low Defects** | $\le 2$ (non-blocking) | **2** (`BUG-01`, `BUG-03`) | ✅ Met | 
 
