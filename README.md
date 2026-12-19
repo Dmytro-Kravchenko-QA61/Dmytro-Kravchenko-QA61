@@ -85,7 +85,6 @@ Target: Verify build stability, UI controls, interruptions, and performance limi
     *   🐛 **5 Defect Reports** — *Last Signal 2* (3D Indie Title, Active Testing Phase):
         *   **Blocker/Highest:** `1` (`20.0%`) | **Critical/High:** `2` (`40.0%`) | **Major/High:** `1` (`20.0%`) | **Minor/Low:** `1` (`20.0%`)
         *   🛑 **Release Verdict:** **BLOCKED / NO-GO** — Deployment halted due to `1` Blocker (`LS2-02`: level loading failure / scene transition blocked) and `2` Critical UI traps (`LS2-01`: navigation trap inside 'About Author'; `LS2-05`: UI freeze upon tapping 'Exit').
-* **Core Artifacts:** Functional checklists, mobile-specific boundary test cases, interruption testing matrix, and device logs.
 
 ---
 
