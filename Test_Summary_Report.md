@@ -126,6 +126,13 @@ It is recommended to **block release** until:
 2. `BUG-01` (Medium) is resolved by adding the theme toggle JavaScript to `theory.html`.
 3. A **Retesting & Smoke Regression** cycle confirms a `100.0%` Smoke pass rate and $\ge 98.0\%$ overall test suite pass rate.
 
+It is recommended to **block release** until:
+1. `BUG-02` (Critical) is fixed by pointing `bugs.html` navigation to `home.html` and adding/linking the missing `courses.html` target pages.
+2. `BUG-01` (Medium) is resolved by adding the theme toggle JavaScript to `theory.html`.
+3. A **Retesting & Smoke Regression** cycle confirms a `100.0%` Smoke pass rate and $\ge 98.0\%$ overall test suite pass rate.
+
+> *Note:* `BUG-03` (Low) is non-blocking and can be deferred to the backlog for a subsequent patch release.
+
 ---
 
 ### 🏁 END OF TEST SUMMARY REPORT 🏁
