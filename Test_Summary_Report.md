@@ -8,7 +8,7 @@
 
 **Author:** Dmytro Kravchenko (Junior QA Engineer)
 
-**Report Date:** September 22, 2026
+**Execution Period & Report Date:** August – September 2026 | Report Date: September 22, 2026
 
 **Audit Sync Revision:** December 19, 2026 (full 8-page HTML/CSS/JS code audit integrated)
 
@@ -72,6 +72,9 @@ The build **does not meet** the exit criteria due to an open Critical navigation
 | **BUG-01** | Medium | Medium | Open | `theory.html` | `T345` / `CHK-22` | Light/Dark theme switcher is non-functional due to missing `<script>` block |
 | **BUG-02** | **Critical** | **High** | Open | `courses.html` / `bugs.html` | `T295` / `CHK-10` | Broken links: `деталі.html`, `заявка.html` (`courses.html`), and `index.html` (`bugs.html`) |
 | **BUG-03** | Low | Low | Open | `aboutus.html` | `T330` / `CHK-20` | Team member Card 6 uses external placeholder URL; Card 7 portrait file missing from `img/` |
+
+> **Traceability Note (`BUG-02`):** Failed test case **`T295`** directly covers `courses.html`. The identical broken `index.html` link present on `bugs.html` was not included in the Cycle 1 test cases (`T314–T317`), which is why `bugs.html` reflects `17/17 (100.0%)` in the Scope Coverage Breakdown table. It is logged for Cycle 2 verification under **`BUG-02b` / `T359`**.
+
 
 ## 4. 📑 Detailed Defect Log
 
