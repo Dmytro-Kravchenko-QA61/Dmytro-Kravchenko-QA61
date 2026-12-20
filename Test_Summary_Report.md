@@ -64,10 +64,10 @@ The build **does not meet** the exit criteria due to an open Critical navigation
 | Defect ID | Severity | Priority | Status | Module / File | Related Test / Check | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **BUG-01** | Medium | Medium | Open | `theory.html` | `T345` / `CHK-22` | Light/Dark theme switcher is non-functional due to missing `<script>` block |
-| **BUG-02** | **Critical** | **High** | Open | `courses.html` / `bugs.html` | `T295` / `CHK-10` | Broken links: `деталі.html`, `заявка.html` (`courses.html`), and `index.html` (`bugs.html`) |
+| **BUG-02** | **Critical** | **High** | Open | `courses.html` | `T295` / `CHK-10` | Broken links: `деталі.html`, `заявка.html` on `courses.html` pointing to missing files (404) |
 | **BUG-03** | Low | Low | Open | `aboutus.html` | `T330` / `CHK-20` | Team member Card 6 uses external placeholder URL; Card 7 portrait file missing from `img/` |
 
-> **Traceability Note (`BUG-02`):** Failed test case **`T295`** directly covers `courses.html`. The identical broken `index.html` link present on `bugs.html` was not included in the Cycle 1 test cases (`T314–T317`), which is why `bugs.html` reflects `17/17 (100.0%)` in the Scope Coverage Breakdown table. It is logged for Cycle 2 verification under **`BUG-02b` / `T359`**.
+> **Traceability Note (`BUG-02` & `bugs.html`):** Failed test case **`T295`** directly covers `courses.html`. A similar broken `index.html` link present on `bugs.html` (`L479`) was not included in the Cycle 1 test cases (`T314–T317`), which is why `bugs.html` reflects `17/17 (100.0%)` in the Scope Coverage Breakdown table. It is logged separately for Cycle 2 verification under **`BUG-02b` / `T359`**.
 
 ## 4. 📑 Detailed Defect Log
 
@@ -84,7 +84,7 @@ The build **does not meet** the exit criteria due to an open Critical navigation
 
 ### 🐞 Defect ID: `BUG-02`
 
-* **Summary:** Broken internal navigation and enrollment links lead to `404 File Not Found` errors.
+* **Summary:** Broken internal navigation and enrollment links on `courses.html` lead to `404 File Not Found` errors.
 * **Severity / Priority:** **Critical** / **High**
 * **Status:** Open
 * **Related Test Case / Checklist Item:** `T295` / `CHK-10`
@@ -92,9 +92,9 @@ The build **does not meet** the exit criteria due to an open Critical navigation
 * **Steps to Reproduce:**
   1. Open `courses.html` and click **"Завантажити детальну программу" (sic)** (`L623`: `href="деталі.html"`).
   2. Open `courses.html` and click **"Залишити заявку"** (`L659`, `L694`: `href="заявка.html"`).
-  3. Open `bugs.html` and click **"Головна"** (`L479`: `href="index.html"`).
-* **Expected Result:** Enrollment/program links navigate to valid local pages; **"Головна"** on `bugs.html` navigates to `home.html`.
-* **Actual Result:** All three target files (`деталі.html`, `заявка.html`, `index.html`) are missing from the repository (`404`). *(Cycle 2 action: split into atomic tickets `BUG-02a` for `courses.html` and `BUG-02b` for `bugs.html`, and add test case `T359` for the `bugs.html` Home link.)*
+* **Expected Result:** Enrollment and program detail links navigate to valid local HTML pages.
+* **Actual Result:** Both target files (`деталі.html`, `заявка.html`) are missing from the repository (`404`).
+* *Cross-page observation (Cycle 2 backlog):* On `bugs.html`, the **"Головна"** link (`L479`: `href="index.html"`) also returns `404` because the landing page is `home.html`. This is tracked separately for Cycle 2 as **`BUG-02b` / `T359`**.
 
 ### 🐞 Defect ID: `BUG-03`
 
@@ -113,7 +113,7 @@ Confirmed via full static review of all **8 HTML files** in `Tested_Pages_&_Modu
 
 * **Unused Asset (All 8 Pages):** `Логотип для платформи QA Learning.png` (`~1.23 MB`, Cyrillic filename with spaces) is **not referenced in any of the 8 HTML files**. Recommend removing or renaming to `qa-learning-logo.png` and compressing before linking.
 * **`aboutus.html`:** All 7 phones are plain `<span>` tags (no `tel:` links, relevant for `T333` / `CHK-19`); no logo/link in `<h1>` (`T280`); `#themeToggle` lacks `:focus-visible` ring (`T284`) and `aria-label`; `nav a.active` missing on current page; trailing space in Card 5 `alt`; real personal Gmail/phone values present (consider masking before public release).
-* **`courses.html`:** Leftover debug border `outline: 2px solid red;` on `footer` (`L359`); no `@media` queries and `.middle`/`.badges` width reaches `1140px` (causes horizontal scroll at `768px`); duplicate `</div></header>` (`L584–L585`), orphan `</a>` (`L663`, `L699`), 8 invalid `</br>` tags; duplicate `.theme-switch` CSS; `3` `<h1>` tags; typos (*"программу"*, *"зайнять"*, *"999₴міс"*); no `<img>` elements on page (`T304`).
+* **`courses.html`:** Leftover debug border `outline: 2px solid red;` on `footer` (`L359`); no `@media` queries and `.middle`/`.badges` width reaches `1140px` (causes horizontal scroll at `768px`); duplicate `</div></header>` (`L584–L585`), orphan `</a>` (`L663`, `L699`), 8 invalid `</br>` tags; duplicate `.theme-switch` CSS; `3` `<h1>` tags; typos (*"программу"*, *"зайнять"*, *"999₴міс"*); no `<img>` elements on page (`T304` — marked **Passed** as inline images are not strictly required by Cycle 1 spec, logged as a visual enhancement note).
 * **`bugs.html`:** Missing `*` selector before `{ box-sizing: border-box; }` (`L7`); `<title>` typo (`Bag | QA Platform`); **dark-theme table header unreadable** (`#E8F1F5` text on `#f2f2f2` background = `1.02:1` contrast); premature `</div>` (`L605`) breaks `.container`; poll `<form>` reloads page without handler; dead JS (`generateTestCase`, `clearForm`, `toggleAnswer`); typos (*"информація"*, *"виконанні"*, *"дефекта"*); no `register.html` link in `<nav>` (`T317`); no `overflow-x: auto` wrapper for `<table>`.
 * **`theory.html`:** Copy-pasted from `register.html` — wrong `<title>Реєстрація</title>` (`L6`), nested `<header><header>` (`L320–L321`), narrow `max-width: 500px;` container (`L74`), dead form CSS, missing `body.light-theme .hero` and `@media`, and solid `#0a1f44` footer (`📧kovel@itstep.org` without space).
 * **`register.html`:** Nested `<header><header>` (`L274–L275`); `<form>` lacks `novalidate` and JS email check only verifies `.includes("@")`; password check lacks `.trim()`; `.success` contrast in dark theme is `1.95:1` (`#E8F1F5` on `#00c853`); `.error` contrast is `3.44:1` (dark) / `3.21:1` (light); password toggle uses `<span>` instead of `<button type="button">`; no `@media`.
@@ -127,7 +127,7 @@ Confirmed via full static review of all **8 HTML files** in `Tested_Pages_&_Modu
 
 It is recommended to **block release** until:
 
-1. **`BUG-02` (Critical)** is fixed by pointing `bugs.html` navigation to `home.html` and adding/linking the missing `courses.html` target pages (`деталі.html`, `заявка.html`).
+1. **`BUG-02` (Critical)** is fixed by adding/linking the missing `courses.html` target pages (`деталі.html`, `заявка.html`), and **`BUG-02b` (Cycle 2 backlog)** updates `bugs.html` navigation to `home.html`.
 2. **`BUG-01` (Medium)** is resolved by adding the `#themeToggle` JavaScript handler to `theory.html`.
 3. A **Retesting & Smoke Regression** cycle confirms all Quality Gate exit criteria are met.
 
