@@ -54,12 +54,13 @@ This testing cycle was focused on 85 manual test scenarios (IDs T274 – T358) c
 *   **Test Suite Pass Rate:** 82 Passed / 3 Failed (`96.5%`) — **Defects Found:** 3 Open (1 Critical, 1 Medium, 1 Low) — **Failed Test Cases:** `T295` (`BUG-02`), `T330` (`BUG-03`), `T345` (`BUG-01`)
 *   **Smoke Checklist Pass Rate:** 22/25 Passed (`88.0%`) — **Failed Checks:** `CHK-10` (`BUG-02`), `CHK-20` (`BUG-03`), `CHK-22` (`BUG-01`)
 *   🛑 **Release Quality Gate Verdict:** ⛔ **REJECTED** (Release Blocked — criteria not met):
-1.  **Blocker / Critical Defects:** 1 Open Critical defect (`BUG-02`, failed `T295` / `CHK-10`: broken internal navigation and enrollment links across `courses.html` and `bugs.html` pointing to missing HTML files (404), including `index.html` instead of `home.html`; threshold = `0`).
-2.  **Overall Test Suite Pass Rate:** `96.5%` achieved (threshold $\ge 98.0\%$).
-3.  **Critical / High Smoke Checks (P0/P1):** `91.7%` (11 / 12 passed) — ❌ **Failed** *(threshold: `100.0%`)*.
-4.  **Overall Smoke Checklist Pass Rate:** `88.0%` (22 / 25 passed) — ❌ **Failed** *(threshold: `≥ 96.0%`)*.
+    1.  **Blocker / Critical Defects:** 1 Open Critical defect (`BUG-02`, failed `T295` / `CHK-10`) — ❌ **Failed** *(threshold: `0`)*  
+        *Broken internal navigation and enrollment links on `courses.html` (`деталі.html`, `заявка.html`) pointing to missing HTML files (404). Cross-page observation: a broken `index.html` link was also identified on `bugs.html` (out of scope for `T314–T317`, scheduled for Cycle 2 tracking as `BUG-02b` / `T359`).*
+    2.  **Overall Test Suite Pass Rate:** `96.5%` achieved — ❌ **Failed** *(threshold: `≥ 98.0%`)*.
+    3.  **Critical / High Smoke Checks (P0/P1):** `91.7%` (11 / 12 passed) — ❌ **Failed** *(threshold: `100.0%`)*.
+    4.  **Overall Smoke Checklist Pass Rate:** `88.0%` (22 / 25 passed) — ❌ **Failed** *(threshold: `≥ 96.0%`)*.
 
-> **Note on `BUG-02` & `bugs.html`:** The failed test case **`T295`** (`courses.html`) tracks the broken `index.html` navigation link in Cycle 1. Although the same broken `index.html` link exists in the header of `bugs.html`, it was outside the scope of `T314–T317` (hence `bugs.html` shows `17/17 Passed` in Cycle 1) and is scheduled for Cycle 2 tracking as **`BUG-02b` / `T359`**.
+> **Note on `BUG-02` & `bugs.html`:** The failed test case **`T295`** (`courses.html`) tracks the broken `деталі.html` / `заявка.html` links in Cycle 1. Although a broken `index.html` link also exists in the header of `bugs.html`, it was outside the scope of `T314–T317` (hence `bugs.html` shows `17/17 Passed` in Cycle 1) and is scheduled for Cycle 2 tracking as **`BUG-02b` / `T359`**.
 
 *   **Deferred Scope:** Remaining pages (`home.html`, `testcases.html`, `interesting.html`) are scheduled for subsequent regression and end-to-end testing cycles.
      
