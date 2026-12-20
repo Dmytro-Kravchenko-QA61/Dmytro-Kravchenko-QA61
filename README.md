@@ -38,7 +38,7 @@ The educational platform consists of 8 interconnected HTML/CSS/JS pages:
 *   📖 **Interesting Read (`interesting.html`):** A grid of 9 fun facts and QA analogies (history, critical bugs, Pareto principle, HTTP status codes, and mobile fragmentation).
 
 #### 🧪 Scope & Modules Tested (85 Test Cases)
-This testing cycle was focused on 85 manual test scenarios (IDs T274 – T358) covering 7 functional areas and sub-modules across the static web build:
+This testing cycle was focused on 85 manual test scenarios (IDs T274 – T358) covering **7 functional areas and sub-modules across 5 in-scope HTML pages** in the static web build:
 *   📄 **Corporate Overview (`aboutus.html`):** Header elements, navigation, mission grid, platform stats row, core values list, and theme toggle (12 Tests: T274 – T285).
 *   📖 **Core Theory (`theory.html`):** Foundational QA theory content sections, navigation links, page load speed, and static footer copyright notice (3 Tests: T286 – T288).
 *   🔍 **Courses Catalog (`courses.html`):** Course curriculum list, Group vs. Personal course cards, pricing badges, enrollment links, and theme toggle (17 Tests: T289 – T305).
