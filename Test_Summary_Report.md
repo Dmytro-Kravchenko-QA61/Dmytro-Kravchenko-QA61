@@ -163,6 +163,4 @@ Block release until:
 3. **`BUG-01, BUG-04, BUG-05, BUG-10, BUG-11, BUG-12` (Medium)** and **`BUG-03, BUG-07, BUG-09, BUG-13, BUG-14` (Low)** are resolved *(max `1` Low defect deferrable post-retest: `BUG-03` → `85/86 = 98.8%` suite / `29/30 = 96.7%` smoke; `BUG-07/09/13/14` → `85/86 = 98.8%` suite / `30/30 = 100.0%` smoke; `0` Medium allowed open & deferring 2 Low defects gives `84/86 = 97.7% < 98.0%` — Quality Gate threshold updated from `≤ 2` to **`≤ 1 Low (0 Med)`** in Rev. 3)*.
 4. **Live Browser Retest & Stakeholder Confirmation** execute `T331`/`T334`/`T341` (`img/marina-kornienko.jpg` + 3-browser grid), confirm canonical IT Step branch email for `T282 / T288 / T320 / CHK-07 / CHK-30` (+ `courses.html L713` once `BUG-09`/`BUG-14` clear), capture exact browser patch versions, and confirm `GO` across all `6` blocking conditions + review/integrity guards (`C21=100%`, `C66=0` in `Web_Application_Test_Cases.xlsx!H5`; `C32=0` in `QA_Learning_Platform_Checklist.xlsx!G5`).
 
-> **Canonical Filenames Note:** All release archive files drop working version suffixes (no `_7` / `_8` / `_9`). If uploading from versioned local copies, rename them to canonical filenames before pushing to GitHub so internal Markdown/Excel links resolve properly.
-
 ### 🏁 END OF TEST SUMMARY REPORT 🏁
