@@ -4,11 +4,11 @@
 Welcome to my QA Portfolio! I am a detail-oriented Junior Quality Assurance Engineer with a solid foundation in manual testing of web and mobile applications. Backed by a strong technical background in systems administration and networking, I bring a meticulous approach to defect troubleshooting, environment configuration, and cross-platform software quality assurance.
 
 ## 🚀 About Me
-* 🎓 **Education:** Graduated from IT STEP Academy with an International Diploma in Manual Software Testing & Systems Administration.
+* 🎓 **Education:** Graduated from IT Step Academy with an International Diploma in Manual Software Testing & Systems Administration.
 * ⚡ **Technical Excellence:** Achieved a 97% score on the international final exam (Cisco IT Essentials).
 * 🕹️ **GameDev Experience:** Participated in testing real-world mobile game projects developed by PixelCraft Studio during a QA internship:
   * *Shadows of Silence* (2D, live on Google Play Store).
-  * *Last Signal 2* (3D indie game, currently in active testing).
+  * *Last Signal 2* (3D indie game, archival internship snapshot).
 
 ## 🛠️ Tech Stack & Skills
 * 🧠 **Testing Types & Approaches:** Manual Testing, Black-Box/Grey-Box Testing, Smoke, Regression, Sanity, Retesting, Integration Testing, API Testing, Database Testing, Interrupt Testing, UI/UX Verification.
@@ -28,7 +28,7 @@ This project contains comprehensive functional, UI/UX, and static HTML/CSS/JS au
 
 #### 📄 Platform Architecture & Pages Overview
 The educational platform consists of 8 interconnected HTML/CSS/JS pages:
-* 🏠 **Home Page (`home.html`):** Primary landing page featuring navigation cards, upcoming events, a random "Tip of the Day" widget, student reviews, and social links.
+* 🏠 **Home Page (`home.html`):** Primary landing page featuring navigation cards (including the only link to `testcases.html` at `L682`), upcoming events, a random "Tip of the Day" widget, student reviews, and social links.
 * 📑 **About Us Page (`aboutus.html`):** Institutional page detailing the platform's mission grid, key stats, core values, and a 7-member team directory.
 * 🔍 **Courses Catalog (`courses.html`):** Online course catalog detailing the QA program curriculum, Group vs. Personal formats, pricing badges, and enrollment links.
 * 🐛 **Bug Reports Guide (`bugs.html`):** Educational guide covering bug types, bug report anatomy, a sample defect table, best practices, and a feedback poll.
@@ -37,32 +37,37 @@ The educational platform consists of 8 interconnected HTML/CSS/JS pages:
 * 🎓 **Theory Module (`theory.html`):** Foundational QA theory page covering core concepts, importance of testing, main testing types, and beginner tips.
 * 📖 **Interesting Read (`interesting.html`):** A grid of 9 fun facts and QA analogies (history, critical bugs, Pareto principle, HTTP status codes, and mobile fragmentation).
 
-#### 🧪 Scope & Modules Tested (85 Test Cases: 83 Applicable / 2 Skipped N/A)
-This cycle covers 85 manual test scenarios (`T274`–`T358`) across **7 functional modules and sub-modules on 5 in-scope HTML pages**:
-* 📄 **Corporate Overview (`aboutus.html`):** Header elements, navigation, mission grid, stats row, core values, and theme toggle (`T274`–`T285`, 12 tests).
-* 📖 **Core Theory (`theory.html`):** Foundational QA theory sections, navigation, load speed, and footer notice (`T286`–`T288`, 3 tests).
-* 🔍 **Courses Catalog (`courses.html`):** Curriculum list, Group vs. Personal cards, pricing badges, enrollment links, responsiveness, and theme toggle (`T289`–`T305`, 17 tests; `T304` Skipped N/A).
-* 🛠️ **Bug Reports Guide (`bugs.html`):** Bug types overview, anatomy fields, sample table, study tips, navigation, and feedback poll (`T306`–`T322`, 17 tests).
-* 👥 **Team Directory (`aboutus.html` sub-module):** 7 team member cards, contact links, portraits, and responsive grid (`T323`–`T341`, 19 tests; `T333` Skipped N/A).
-* 💎 **UI & Theme Consistency (`theory.html` sub-module):** UI styling, Light/Dark theme switcher behavior, typography, and layout (`T342`–`T352`, 11 tests).
-* 🔐 **User Registration (`register.html`):** Client-side validation, boundary constraints, password toggle, loader/success states, and theme toggle (`T353`–`T358`, 6 tests).
+#### 🧪 Scope & Modules Tested (88 Test Cases: 80 Executed / 2 Skipped N/A / 6 Blocked — Rev. 5)
+This cycle covers 88 manual test scenarios (`T274`–`T361`) across **7 functional modules and sub-modules on all 5 in-scope HTML pages**:
+* 📄 **Corporate Overview (`aboutus.html`):** Header, `<nav>`, mission grid, stats, core values, theme toggle (`T274`–`T285`, 12 tests; `T282` Blocked pending IT Step branch confirmation).
+* 📖 **Core Theory (`theory.html`):** Foundational QA theory, `<nav>`, load speed, footer (`T286`–`T288`, 3 tests; `T288` Blocked pending IT Step branch confirmation).
+* 🔍 **Courses Catalog (`courses.html`):** Curriculum, formats, pricing, enrollment links, `<nav>`, responsiveness, footer, theme toggle (`T289`–`T305, T360`, 18 tests; `T304` N/A).
+* 🛠️ **Bug Reports Guide (`bugs.html`):** Bug types, anatomy, sample table, poll, `<nav>` incl. `index.html` 404 check (`T306`–`T322, T359`, 18 tests; `T320` Blocked pending IT Step branch confirmation).
+* 👥 **Team Directory (`aboutus.html` sub-module):** 7 team cards, contacts, portraits, responsive grid (`T323`–`T341`, 19 tests; `T333` N/A; `T331`/`T334`/`T341` Blocked pending live decode; `T335`–`T339` narrowed to static CSS/markup of 6 verified cards).
+* 💎 **UI & Theme Consistency (`theory.html` sub-module):** UI styling, Light/Dark switcher, typography, footer (`T342`–`T352`, 11 tests).
+* 🔐 **User Registration (`register.html`):** Client-side validation, password toggle, loader/success, `<nav>`, theme toggle (`T353`–`T358, T361`, 7 tests).
 
-> 💡 **Additional Technical Practice (Separate from Static HTML Build):** In parallel with UI/functional testing above, I practiced backend-oriented checks including SQL queries (`SELECT`, `INSERT`, `JOIN`, `WHERE`) and API request/response validation concepts.
+> 💡 **Additional Technical Practice:** Backend-oriented practice (SQL queries `SELECT`, `INSERT`, `JOIN`, `WHERE` and API validation concepts) is tracked separately from the static HTML build metrics below.
 
-#### 📊 Execution Metrics & Quality Gate (Audit Reconciled: Dec 20, 2026)
-* **Test Cases Reviewed:** `85` (`83` applicable/executed, `2` Skipped N/A: `T304`, `T333`)
-* **Test Suite Pass Rate (Applicable):** `76 / 83` (**`91.6%`**; `89.4%` of all `85` total) — initial Cycle 1 baseline before static audit reconciliation was `82/85` (`96.5%`)
-* **Failed Test Cases (`7`):** `T280` (`BUG-04`), `T295` (`BUG-02`), `T298` (`BUG-05`), `T317` (`BUG-06`), `T330` & `T331` (`BUG-03`), `T345` (`BUG-01`)
-* **Unique Open Defects (`6`):** **1 Critical**, **1 High**, **3 Medium**, **1 Low**
-* **Smoke Checklist Pass Rate:** `21 / 25` Passed (**`84.0%`**) — **Failed Checks:** `CHK-10` (`BUG-02`), `CHK-12` (`BUG-05`), `CHK-20` (`BUG-03`), `CHK-22` (`BUG-01`)
-* 🛑 **Release Quality Gate Verdict:** ⛔ **REJECTED (NO-GO — Release Blocked)**:
-  1. **Open Critical / High Defects:** `1` Critical (`BUG-02`) and `1` High (`BUG-06`) — ❌ **Failed** *(threshold: `0` each)*.
-  2. **Open Medium / Low Defects:** `4` (`BUG-01`, `BUG-04`, `BUG-05`, `BUG-03`) — ❌ **Failed** *(threshold: `≤ 2`)*.
-  3. **Test Suite Pass Rate (Applicable):** `91.6%` (`76 / 83`) — ❌ **Failed** *(threshold: `≥ 98.0%`)*.
-  4. **Critical / High Smoke Checks (P0/P1):** `91.7%` (`11 / 12` passed) — ❌ **Failed** *(threshold: `100.0%`)*.
-  5. **Overall Smoke Checklist Pass Rate:** `84.0%` (`21 / 25` passed) — ❌ **Failed** *(threshold: `≥ 96.0%`)*.
+#### 📊 Execution Metrics & Quality Gate (Audit Reconciled: Dec 21, 2026 — **Rev. 5**)
+* **Test Cases Reviewed:** `88` (`59` Passed, `21` Failed, `2` Skipped N/A: `T304, T333`, `6` Blocked: `T282, T288, T320` branch conflict; `T331, T334, T341` live retest)
+* **Test Suite Pass Rate (Executed):** `59 / 80` (**`73.8%`**; `67.0%` of all `88` total) — *history: baseline Sep 22 `82/85` (`96.5%`) / `22/25` (`88.0%`); `v3/v4` `76/83` (`91.6%`) / `21/25` (`84.0%`); Step 1 `77/83` (`92.8%`) / `21/25` (`84.0%`); `v6/v5` Dec 20 `75/83` (`90.4%`) / `20/26` (`76.9%`); `v7/v6` Dec 21 `74/83` (`89.2%`) / `19/26` (`73.1%`); `v8/v7` Rev. 2 `63/84` (`75.0%`, `2` Blk) / `15/29` (`51.7%`); `v8/v7` Rev. 3 `61/82` (`74.4%`, `4` Blk) / `15/29` (`51.7%`); `v8/v7` Rev. 4 `61/82` (`74.4%`, `4` Blk) / `15/30` (`50.0%`, `1` Blk `CHK-30`); **`v8/v7` Rev. 5 `59/80` (`73.8%`, `6` Blk) / `14/30` (`46.7%`, `2` Blk: `CHK-07, CHK-30`; `50.0%` of `28` exec.)***
+* **Unique Open Defects (`17`):** **2 Critical** (`BUG-02, BUG-02b`), **4 High** (`BUG-06, BUG-08, BUG-15, BUG-16`), **6 Medium** (`BUG-01, BUG-04, BUG-05, BUG-10, BUG-11, BUG-12`), **5 Low** (`BUG-03, BUG-07, BUG-09, BUG-13, BUG-14`) across **`21` failed TCs**
+* **Smoke Checklist Pass Rate:** `14 / 30` Passed (**`46.7%`** incl. 2 Blk; **`50.0%`** of 28 exec.) — `14` Failed (`CHK-03, 06, 10, 12, 15, 17, 20, 22, 23, 24, 26, 27, 28, 29`), `2` Blocked (`CHK-07, CHK-30` synced with `T282 / T288 / T320`)
+* **Critical / High Smoke Checks (P0/P1):** `7 / 16` Passed (**`43.8%`**) *(`0` Critical-priority / `16` High-priority after Rev. 3 alignment of `CHK-10, CHK-27 → High`)*
+* 🛑 **Release Quality Gate Verdict:** ⛔ **REJECTED (NO-GO — Release Blocked)** — Review check met; all **6** blocking exit criteria failed *(canonical order matches `Test_Summary_Report.md`, `Web_Application_Test_Plan.docx`, and `Web_Application_Test_Cases.xlsx`)*:
+  * *(Review Check)* **Total Test Cases Reviewed:** `100.0%` (`88 / 88`; `6` Blocked) — ✅ **Met**
+  1. **Test Suite Pass Rate (Applicable Executed):** `73.8%` (`59 / 80`; `6` Blocked) — ❌ **Failed** *(threshold: `≥ 98.0%` and `Blocked = 0`)*
+  2. **Open Critical Defects:** `2` (`BUG-02, BUG-02b`) — ❌ **Failed** *(threshold: `0`)*
+  3. **Open High Defects:** `4` (`BUG-06, BUG-08, BUG-15, BUG-16`) — ❌ **Failed** *(threshold: `0`)*
+  4. **Open Medium / Low Defects:** `11` (`6` Med + `5` Low) — ❌ **Failed** *(threshold: `≤ 1` Low / `0` Med — tightened from `≤ 2` in Rev. 3 because `2` Low leaves `84/86 = 97.7% < 98.0%`, while `1` Low leaves `85/86 = 98.8%`)*
+  5. **Critical / High Smoke Checks (P0/P1):** `43.8%` (`7 / 16` passed) — ❌ **Failed** *(threshold: `100.0%`)*
+  6. **Overall Smoke Checklist Pass Rate:** `46.7%` (`14 / 30` incl. 2 Blk [`CHK-07, CHK-30`]; `50.0%` of 28 exec.) — ❌ **Failed** *(threshold: `≥ 96.0%` and `Blocked = 0`)*
 
-> **Traceability Note (`BUG-02` & `BUG-02b`):** **`BUG-02`** strictly covers `courses.html` (`деталі.html` L623, `заявка.html` L659/L694) via `T295` / `CHK-10`. The separate broken `'Головна'` link on `bugs.html` (`L479`: `href="index.html"` instead of `home.html`) is tracked for Cycle 2 as **`BUG-02b` / `T359`**.
+> **Traceability Notes:**
+> * **Canonical `<nav>` spec:** **6 core pages** (`home, courses, theory, bugs, register, aboutus`) **+ 2 supplemental pages** (`testcases, interesting`) = **8 pages total**. All 8 HTML pages currently render only 5 links and omit `bugs.html`, `register.html`, and `testcases.html` (`BUG-06` now covers all 5 in-scope pages via `T278, T287, T317, T360, T361` / `CHK-03, 06, 26, 28, 29`).
+> * **`BUG-05` CSS cause:** Overflow at `768px` is caused by `0` `@media` queries and rigid horizontal margins (`.badges margin-left: 180px` at `L260–L269`, `.middle margin-right: 240px` at `L281–L284`). `.container max-width: 1200px` does NOT cause overflow.
+> * **Blocked checks (`6` TCs / `2` CHKs):** `T331`, `T334`, and cross-browser grid test `T341` are **Blocked (Pending Live Retest)** until `img/marina-kornienko.jpg` (`91,534 B`, `CRC32 0x11af855e`) is decoded in a live browser (`T335`–`T339` and `CHK-21` are explicitly scoped to static CSS/markup of the 6 verified cards). `T282`, `T288`, `T320`, `CHK-07`, and `CHK-30` are **Blocked (Pending Stakeholder Confirmation)** for consistent handling of disputed `kovel@itstep.org` across `aboutus.html L425`, `theory.html L418`, and `bugs.html L641` (`courses.html L713` remains under Failed `T303`/`BUG-09` & `T352`/`BUG-14`, not Passed).
 
 * **Deferred Scope:** Remaining pages (`home.html`, `testcases.html`, `interesting.html`) are scheduled for Cycle 2 regression and E2E testing.
      
@@ -75,6 +80,10 @@ This cycle covers 85 manual test scenarios (`T274`–`T358`) across **7 function
     * 📑 **Manual Test Scenarios:** [Download & View 85 Manual Test Cases (Excel)](Web_Application_Test_Cases) 📑 *Step-by-step manual test scenarios (`T274`–`T358`).*
     * 📊 **Metrics & Analysis:** [Read Full Test Summary Report](Test_Summary_Report.md) 📑 *Test metrics (96.5% pass rate), Quality Gate evaluation (Release Blocked), and Defect Log (BUG-01, BUG-02, BUG-03).*
 
+#### ⚠️ Deferred Scope & Security Notes
+- Potential **DOM XSS** risk in `testcases.html` (`L892`, `innerHTML` sink) — logged for Cycle 2 security review.
+- Remaining contact discrepancy & **IT Step branch conflict** (`home.html`: Telegram `L796` `+380938660844` vs footer `L807` `(093) 797-94-86`; Facebook `L795`/Instagram `L797` → `itstep.novovolynsk` [Novovolynsk] vs site `L798`/email `L808` → `kovel.itstep.org` / `kovel@itstep.org` [Kovel] vs `interesting.html L186` → `Marian` / `Львів @itstep.org` [Lviv]), plus `bugs.html` malformed `<style> {` (`L7`), and `register.html` WCAG AA contrast candidate (**`BUG-17`, Medium — Cycle 2 A11y backlog, *not* counted in the 17 Cycle 1 defects**). Additional static HTML findings queued for Cycle 2: `register.html` 4 `<input>` fields lack `<label>` (`L317, L322, L327, L332`) & no `768px`/header test (`0` `@media`), `bugs.html` missing space after `</strong>` (`L611, L613`) & trailing period (`L608`), `aboutus.html` Card 2 `img/mariya-kinakh.jpg` vs `alt`/`<h4>` `"Мар'яна Кінах"` (`L325–L326`), `courses.html` tag imbalance (`<div>` `30/31`, `<a>` `8/10`) & `L623` download wording on `.html` link (`aboutus.html` contacts are already masked placeholders).
+
 ### 🎮 Project 2: Mobile Game Testing (GameDev Artifacts)
 
 Target: Verify build stability, UI controls, interruptions, and performance limits for mobile titles.
@@ -85,11 +94,17 @@ Target: Verify build stability, UI controls, interruptions, and performance limi
 *   **Bug Reports Filed & Severity Breakdown:**
     *   🐛 **17 Defect Reports** — *Shadows of Silence* (2D Action Title, Live on Google Play Store):
         * **Blocker:** 0 | **Critical/High:** 4 (`23.5%`) | **Major/High:** 7 | **Major/Medium:** 1 (`47.1%` total Major) | **Minor/Low:** 5 (`29.4%`)
-        *   *Key Focus:* Store purchase integrity, combat HUD responsiveness, and quest panel event handling.
+        * * **By Priority:** **High:** 11 (`64.7%`) | **Medium:** 2 (`11.8%`) | **Low:** 4 (`23.5%`)
+    * *\*`SOS-08` / `SOS-13` / `SOS-14` Triage Notes:* **`SOS-08`** (`Critical/High`) is distinguished from `Major/High` controls (`SOS-01` Town, `SOS-06` outer level crystals, `SOS-12` Chest slots #1–#2) because losing active combat skill buttons breaks the core real-time combat loop. Modal/popup dismissibility for **`SOS-13`** (`Continue` resume popup) & **`SOS-14`** (avatar tap) requires live retest to confirm **Major** vs **Critical** escalation (cluster with `SOS-03`, `SOS-15` in Column `N`). **`SOS-15`** Step 1 now specifies Pause Menu entry (with archival-snapshot retest note distinguishing it from `SOS-02` and `SOS-10`).
+    * 🛑 **Snapshot Verdict:** **NO-GO / RE-VERIFY ON LIVE BUILD** *(synced with `Shadows_of_Silence_Bug_Reports.xlsx`, `Summary & Analytics!A7`).*
+        * *Key Focus:* In-game store UI & modal flows, combat HUD controls, quest panel interaction, and navigation/launch stability.
     *   🐛 **5 Defect Reports** — *Last Signal 2* (3D Indie Title, Active Testing Phase):
-       * **Blocker/Highest:** 1 (`20.0%` — `LS2-02`) | **Critical/High:** 2 (`40.0%` — `LS2-01`, `LS2-05`) | **Major/High:** 1 (`20.0%`) | **Minor/Low:** 1 (`20.0%`)
-        * 🛑 **Release Verdict:** **BLOCKED / NO-GO** — Deployment halted due to `1` Blocker (level loading failure / scene transition blocked: `LS2-02`), `1` Critical UI navigation trap (`LS2-01`), and `1` Critical UI freeze (`LS2-05`).
-* **Artifacts & Bundle Scope:** Bundled Excel exports contain `Bug Reports` and `Summary & Analytics` dashboards (with live formulas and cached values). Build versions, reproducibility (recorded for `SOS-13`: `Intermittent (5–10 runs)`), Logcat/video captures, boundary test cases, and interruption matrices are maintained externally and not bundled inside these `.xlsx` exports.
+        * **Blocker/Highest:** 1 (`20.0%` — `LS2-02`) | **Critical/High:** 2 (`40.0%` — `LS2-01`, `LS2-05`) | **Major/High:** 2 (`40.0%` — `LS2-03`, `LS2-04`*) | **Minor:** 0 (`0.0%`)
+    * **By Priority:** **Highest:** 1 (`20.0%`) | **High:** 4 (`80.0%`) | **Medium:** 0 (`0.0%`) | **Low:** 0 (`0.0%`)
+    * *\*Triage Note:* `LS2-04` (2 Top Bar icons — Mail + Profile — unresponsive) was upgraded from `Minor/Low` (initial) → `Major/Medium` (`v4`) → **`Major/High` (`v5`)** to match `LS2-03` (`Major/High` for 1 unresponsive Settings icon in the same Top Bar).
+    * 🛑 **Release Verdict:** **BLOCKED / NO-GO** — Deployment halted due to `1` Blocker (`LS2-02`), `1` Critical UI navigation trap (`LS2-01`), and `1` Critical UI freeze (`LS2-05`).
+* **Artifacts & Metadata Note:** Both workbooks contain 14-column `Bug Reports` logs + `Summary & Analytics` dashboards (`116` live formulas total — `58` each) with row-100 `autoFilter`/CF covering all 6 statuses (`Open`, `In Progress`, `Reopened`, `Deferred`, `Fixed`, `Closed`), full-status stacked charts (`D:F` series: Open / In Prog.-Def.-Reop. / Closed-Fixed), hardened `G16` reconciliation (`A5=0 → "WARN: Empty Log"`, `B15=A5`, `B23=A5`, `D+E+F=A5`, `COUNTA(D,E,J)=A5`, orphan `B:N=0`, extra `O:Z=0`, duplicate & `TRIM` Bug ID check), single deduplicated dropdown validations (`showErrorMessage=1`) on `D2:D100`, `E2:E100` & `J2:J100`, well-formed `core.xml`, and 100% XML caching. Build versions, Evidence/Logs, and exact `N/M` reproducibility ratios (`SOS-13` logs `Intermittent (5–10 runs; exact N/M ratio not logged)`) are explicitly flagged as not captured in these archival snapshots.
+
 ---
 
 ## 📬 How to reach me
